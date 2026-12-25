@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Crash Bandicoot 3 - Warped",
+    "id": "SCES-01420",
+    "boot_exe": "SCES_014.20"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "1998",
+    "region": "Europe",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Crash Bandicoot 3 - Warped (Europe, Australia) (En,Fr,De,Es,It).cue",
+    "bin_name": "Crash Bandicoot 3 - Warped (Europe, Australia) (En,Fr,De,Es,It).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 344713824,
+      "md5": "fa618de331d2ce1f62a089e99e04ae67",
+      "sha1": "ce227fdc987bf35432b6ed0bf09348e6dd4e6b4c",
+      "crc32": "39b868a1"
+    },
+    "disc_fp": "85a5f878772ed454f8a41b226b9ee59cb13e33e8447b644aeecc355cb0013074"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x80048B5C",
+    "text_size": "0x00051000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 708,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

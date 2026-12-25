@@ -1,0 +1,53 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Crash Bandicoot 3 - Warped"
+id = "SCES-01420"
+players = 1
+exe = "disc/SCES_014.20"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x80048B5C"
+text_size = "0x00051000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Crash Bandicoot 3 - Warped (Europe, Australia) (En,Fr,De,Es,It).bin"
+cue_name = "Crash Bandicoot 3 - Warped (Europe, Australia) (En,Fr,De,Es,It).cue"
+boot_exe = "SCES_014.20"
+known_sizes = [344713824]
+known_md5 = [
+  "fa618de331d2ce1f62a089e99e04ae67",
+]
+known_sha1 = [
+  "ce227fdc987bf35432b6ed0bf09348e6dd4e6b4c",
+]
+known_crc32 = [
+  "39b868a1",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Crash Bandicoot 3 - Warped Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "85a5f878772ed454f8a41b226b9ee59cb13e33e8447b644aeecc355cb0013074"
