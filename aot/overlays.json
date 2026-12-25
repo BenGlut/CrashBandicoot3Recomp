@@ -1,0 +1,40 @@
+{
+ "schema": "psxrecomp AOT methods v1",
+ "game_id": "SCES-01420",
+ "_comment": [
+  "One code file besides the start program: S0/WARPSCES.BIN, loaded once at 0x8006EC28, the end of the program's bss",
+  "(its loader passes that address at 0x80016348; study: tools/study/psxstudy.py base). The machine code inside the level",
+  "scripts (.NSF) is not listed: it runs at changing addresses and is left to the interpreter for now (NOTES.md)."
+ ],
+ "disc_hashes": {
+  "sha256": "aef1ed3bdc7abfab1458aac51356dad67f462653ea39b0196de0ff68dbafccf1"
+ },
+ "cross_image_call_roots": true,
+ "generic_exclude_files": [
+  {
+   "files": [
+    "DRAGON/SPYRO.EXE"
+   ],
+   "reason": "a demo of another game, out of scope"
+  }
+ ],
+ "static_output": "generated/overlays_static.c",
+ "expected_records": 1,
+ "images": [
+  {
+   "method": "fixed_address_extents",
+   "allow_missing": true,
+   "extents": [
+    {
+     "file": "S0/WARPSCES.BIN",
+     "file_offset": "0x0",
+     "base": "0x0",
+     "address": "0x0",
+     "size": "0x3800",
+     "sha256": "8fdf390948c4dadd84696dbfaa36567adb8dc41fda91f676ada4390d1dd6fb0d",
+     "load_addr": "0x8006EC28"
+    }
+   ]
+  }
+ ]
+}

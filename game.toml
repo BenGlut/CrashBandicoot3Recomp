@@ -1,5 +1,13 @@
 # Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
 
+# Study of the disc (read in the code, nothing run yet). Commands: NOTES.md, "Code".
+# - Code outside the start program: one file, S0/WARPSCES.BIN at 0x8006EC28, the end of its bss (aot/overlays.json). It is above the
+#   program's end, so overlay_region_floor keeps its default.
+# - Code inside the level files (.NSF): the game scripts switch to machine code, 1255 different pieces that run where the page was loaded.
+#   Nothing lists them: the interpreter takes them. Count them on the first run before thinking of compiling them.
+# - Frame step: at least 2 VBlanks for one new picture (the loop at 0x80016B60; the counter is raised by the callback at 0x80017B88).
+# - No CD audio. One player. DRAGON/SPYRO.EXE is a demo of another game, started by the title script, with no way back: not translated.
+
 [game]
 name = "Crash Bandicoot 3 - Warped"
 id = "SCES-01420"

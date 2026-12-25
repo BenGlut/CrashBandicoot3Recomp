@@ -1,0 +1,56 @@
+# Crash Bandicoot 3 - Warped (Europe (PAL)): notes
+
+"Read" means read in the code or on the disc; nothing here was seen in a running game yet, unless it says so.
+
+## Disc
+
+- 1 track, no CD audio. The only XA/STR stream is `DRAGON/CDEMO.STR`. `disc-facts.json` has the sizes and digests.
+- Track 1: 344,713,824 bytes, MD5 fa618de331d2ce1f62a089e99e04ae67, SHA-1 ce227fdc987bf35432b6ed0bf09348e6dd4e6b4c, CRC-32 39b868a1.
+- Serial SCES-01420. Program SCES_014.20: load 0x80010000, entry 0x80048B5C, size 0x51000. Five languages (the dump's name says En, Fr, De, Es, It).
+
+## Code (read)
+
+- **One code file besides the program:** `S0/WARPSCES.BIN` (14336 bytes, memory card names inside), loaded at 0x8006EC28. Found twice: by its
+  own jal targets, and by the loader's argument at 0x80016348. It is listed in `aot/overlays.json`.
+- **Code inside the level scripts:** GOOL instruction 0x49 (handler 0x80039A4C, `jalr` into the script's next word) runs machine code from the
+  loaded page. 143 of 243 different scripts hold some: 6162 pieces, 1255 different, 105121 words, median 15, largest 170, none with an absolute
+  jump (j or jal). So one translated copy of each might serve every address (not tried). For now the interpreter runs them.
+- **Frame step:** at least 2 VBlanks for one new picture, so 25 a second at 50 Hz: the loop at 0x80016B60 waits while `0x70(gp)` minus the last
+  swap is below 2; 0x80017B88 raises `0x70(gp)` and is handed to 0x8004B690 at boot (VSyncCallback, by its use). Not measured in a running game.
+  Not studied: whether game time follows the real frame time.
+- **Spyro demo (`DRAGON/`), out of the port:** the title script `TitOC` (in `S3/S000003C.NSF`) holds the instruction that starts it, after a row
+  of single button tests (it looks like a button code; not played). It reaches 0x80072340 in WARPSCES, which calls
+  `LoadExec("cdrom:\DRAGON\SPYRO.EXE;1")`. SPYRO.EXE has no call that loads the game back. What the port does then: not tested.
+- Pads: `InitPad` at 0x8005BBBC. One player, so no multitap work (known of the title, not measured).
+
+The values above, from the files of the disc (in `work/`, which git ignores; remove the folder afterwards):
+
+```bash
+python3 -I tools/study/ls_disc.py ISO/*.cue work/disc
+python3 -I tools/study/psxstudy.py base work/disc/S0/WARPSCES.BIN
+python3 -I tools/study/nd_scripts.py native work/disc
+python3 -I tools/study/nd_scripts.py misc work/disc 12 22
+python3 -I tools/study/psxstudy.py dis work/disc/SCES_014.20 0x80016B60 16
+python3 -I tools/study/psxstudy.py refs work/disc/SCES_014.20 0x80017B88 0x80072340 0x80039A4C
+python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
+```
+
+## Other projects
+
+Facts and ideas only until a licence is read; all those found take the USA disc (SCUS-94244):
+
+- https://github.com/alexbeavs-ps1-ports/crash-bandicoot-3-warped-recomp (v0.1.5): psxrecomp, Windows, Linux, Mac; asks for a retail BIOS.
+- https://github.com/Westseax/Crash3-Warped-Recompiled (v1.0, MIT): static recompilation, Windows only; 16:9, high frame rates.
+- https://github.com/SomeoneIsWorking/psx-crash (v0.3.9, MIT): Crash 1, 2 and 3, Windows, Linux, Mac; 16:9, 60 fps.
+- https://github.com/SomeoneIsWorking/crash3-decomp: decompilation of the USA disc.
+
+## Commands
+
+Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4375. The disc is read from `ISO/`, which git ignores.
+Start one only if the one before ended with 0.
+
+```bash
+tools/heavy_lock.sh crash3-gen tools/run/generate.sh
+tools/heavy_lock.sh crash3-build tools/run/build.sh
+tools/heavy_lock.sh crash3-title tools/run/run.sh build-release tools/run/first_run.py
+```
