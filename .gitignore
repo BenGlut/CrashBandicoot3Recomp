@@ -97,3 +97,6 @@ starvation_dump.jsonl
 /logs/
 /saves-test/
 *.sbi
+
+# What shared/remote.sh get brings back from the second machine: logs and pictures of the game.
+/remote/
