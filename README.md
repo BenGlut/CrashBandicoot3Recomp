@@ -1,5 +1,7 @@
 # Crash Bandicoot 3 - Warped Recompiled
 
+![Our logo: rings around a play sign, and the name](docs/logo.svg)
+
 Crash Bandicoot 3 - Warped for the PlayStation (Europe (PAL), disc SCES-01420), translated to native code for macOS, Windows and Linux with
 [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp). The game is built on your computer from your own disc.
 
