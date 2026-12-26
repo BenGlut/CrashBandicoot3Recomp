@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""route.py save|play [minutes]: drive the running game (port 4375) by the level number in memory. Pictures: logs/route. Exit 0 = seen.
+"""route.py save|play [minutes] | lang <steps>: drive the running game (port 4375) by the level number in memory. Pictures: logs/route. Exit 0 = seen.
 save  title, New Game, the warp room, the Load/Save screen, save the game under the name ABC on the memory card.
 enter title, Load Game, the warp room, warp room 1, Orient Express, and stop there (pilot.py goes on).
 play  title, Load Game (the save of "save"), the warp room, warp room 1, Orient Express; then rides for <minutes> (3), and measures.
+lang  title, LANGUAGE moved <steps> times to the right, New Game, the warp room, one picture of each screen.
 The ride is not a clear of the level: it jumps and steers at random, and writes 99 lives in memory so that it never ends in a game over."""
 import json, os, random, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, picture
-if len(sys.argv) < 2 or sys.argv[1] not in ('save', 'play', 'enter', 'room'): sys.exit(__doc__)
+if len(sys.argv) < 2 or sys.argv[1] not in ('save', 'play', 'enter', 'room', 'lang'): sys.exit(__doc__)
 GOAL = sys.argv[1]; MINUTES = float(sys.argv[2]) if len(sys.argv) > 2 else 3
 OUT = f'{W}/logs/route'; os.makedirs(OUT, exist_ok=True)
 LEVEL, LIVES_HIGH = 0x80060C1C, 0x800AD42D             # NOTES.md, "Memory"
@@ -41,7 +42,13 @@ t0 = time.time()
 wait_level(TITLE, 120)
 while call('frame')['frame'] < 2900: time.sleep(0.5)             # the menu takes the pad from about frame 2500
 shot('title')
-if GOAL == 'save':
+if GOAL == 'lang':
+    n = int(MINUTES); press('down', 6); press('down', 6)
+    for _ in range(n): press('right', 6, 120)
+    shot(f'{n}-title'); press('up', 6); press('up', 6); press('cross')
+    call('turbo', enabled=1); wait_level(HUB, 420); call('turbo', enabled=0); frames(400); shot(f'{n}-warproom')
+    say('ROUTE OK: lang', n)
+elif GOAL == 'save':
     press('cross')                                              # New Game
     call('turbo', enabled=1); wait_level(HUB, 420); call('turbo', enabled=0); frames(400)
     say(f'warp room after {time.time() - t0:.0f}s'); shot('warproom')

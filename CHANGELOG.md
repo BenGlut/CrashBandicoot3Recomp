@@ -2,6 +2,12 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 (not released)
+
+### Changed
+
+- The engine is updated: on macOS and Linux the setup looks for Python 3.11 or newer by itself.
+
 ## 0.1.0 - 2026-12-26
 
 ### Added
