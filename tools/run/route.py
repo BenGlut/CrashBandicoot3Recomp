@@ -8,7 +8,7 @@ import json, os, random, sys, time
 W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(W, 'tools', 'run'))
 from dbg import call, frames, picture
-if len(sys.argv) < 2 or sys.argv[1] not in ('save', 'play', 'enter'): sys.exit(__doc__)
+if len(sys.argv) < 2 or sys.argv[1] not in ('save', 'play', 'enter', 'room'): sys.exit(__doc__)
 GOAL = sys.argv[1]; MINUTES = float(sys.argv[2]) if len(sys.argv) > 2 else 3
 OUT = f'{W}/logs/route'; os.makedirs(OUT, exist_ok=True)
 LEVEL, LIVES_HIGH = 0x80060C1C, 0x800AD42D             # NOTES.md, "Memory"
@@ -19,7 +19,7 @@ def say(*a): print(*a, flush=True); print(*a, file=log, flush=True)
 def lid(): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(LEVEL), len=4)['hex']), 'little')
 def shot(n): picture(f'{OUT}/{GOAL}-{n}.png'); frames(10)          # the picture is written at the next frame
 def saved():                                                     # a save of this disc in the directory of the first memory card
-    try: card = open(f'{W}/saves-test/card1.mcd', 'rb').read(0x2000)
+    try: card = open(os.path.join(os.environ.get('PSX_CARDS') or f'{W}/saves-test', 'card1.mcd'), 'rb').read(0x2000)
     except OSError: return False
     return b'BESCES-01420' in card
 def fail(why): shot('failed'); sys.exit(f'FAILED: {why} (level {lid():#x}, frame {call("frame")["frame"]})')
@@ -57,7 +57,9 @@ else:
     press('down', 6); press('cross', 8, 550); shot('load-screen'); press('cross', 8, 700)
     wait_level(HUB, 60); shot('loaded'); say(f'loaded after {time.time() - t0:.0f}s')
     walk('right:22,wait:10,up:45,wait:30,left:7,wait:10,up:60,wait:40,down:10,left:16,wait:10,up:70,wait:40,up:90,wait:80')
-    shot('room1'); walk('up:35,up+cross:10,up:20,wait:700'); wait_level(ORIENT, 60); frames(600); shot('level')
+    shot('room1')
+    if GOAL == 'room': say('ROUTE OK: room'); sys.exit(0)              # warp room 1, on the pad of Orient Express (the third)
+    walk('up:35,up+cross:10,up:20,wait:700'); wait_level(ORIENT, 60); frames(600); shot('level')
     if GOAL == 'enter': say('ROUTE OK: enter'); sys.exit(0)
     print(call('audio_wav', path=f'{OUT}/before-ride.wav'))
     start = time.time(); f_start = call('frame')['frame']; k = 0; slow = []; rng = random.Random(1)

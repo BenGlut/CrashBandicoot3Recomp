@@ -11,4 +11,4 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ### Known issues
 
-- No level was finished in the tests; Windows and Linux are not tested.
+- No level was finished in the tests; the game was not built or played on Windows or Linux.

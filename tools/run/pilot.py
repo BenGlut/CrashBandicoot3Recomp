@@ -11,7 +11,7 @@ args = [a for a in sys.argv[1:] if a != 'resume']; MINUTES = float(args[0]) if a
 OUT = f'{W}/logs/pilot'; os.makedirs(OUT, exist_ok=True)
 LEVEL, LIVES, ORIENT = 0x80060C1C, 0x800AD42C, 0x0A
 POSITION = 0x80065E0C                    # along the ride: goes down as it advances, stops at a fall or a hit (NOTES.md)
-B = dict(up=0x10, right=0x20, left=0x80, cross=0x4000)
+B = dict(up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000)
 STRETCH, TRIES, SLOTS = 100, 6, 10
 log = open(f'{OUT}/pilot.log', 'a')
 def say(*a): print(*a, flush=True); print(*a, file=log, flush=True)
@@ -45,8 +45,8 @@ def hold(names, n):
 def stretch(rng):
     t = 0
     while t < STRETCH:
-        steer = rng.choice([[], [], [], [], ['left'], ['right']]); r = rng.random()
-        if r < 0.45: n = rng.randint(6, 18); hold(['cross'] + steer, n)
+        steer = rng.choice([[], [], [], [], ['left'], ['right']]) + rng.choice([['up'], ['up'], ['up'], [], ['down']])  # up runs faster
+        if rng.random() < 0.45: n = rng.randint(6, 30); hold(['cross'] + steer, n)
         else: n = rng.randint(4, 30); hold(steer, n)
         t += n
         call('clear_input')
@@ -56,7 +56,7 @@ if RESUME:
         try: call('frame'); break
         except (OSError, ValueError): time.sleep(0.5)
     while call('frame')['frame'] < 2900: time.sleep(0.5)
-    saved = json.load(open(f'{OUT}/state.json')); depth, lowest = saved['depth'], saved['depth']
+    saved = json.load(open(f'{OUT}/state.json')); depth = saved['depth']; lowest = max(0, depth - SLOTS + 1)
     state('load', slot(depth))
 else:
     sys.argv = ['route.py', 'enter']
