@@ -47,6 +47,18 @@ python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
   translation for speed. The game holds 50 VBlanks and 25 pictures a second there.
 - The tiger level is not finished by jumping at random: the holes need timed jumps.
 
+## Textures (study for HD, 2026-12-26)
+
+- **Where:** texture chunks (type 1) of the level archives: 65,536 bytes of raw video memory each, palettes included. 374 chunks in 46
+  archives, 122 different (read on the disc).
+- **Uploaded whole** (256x128 words), byte for byte: XXH3-64 of the chunk is the source hash of the engine's texture names, so a tool can
+  name its pictures from the disc. Seen with the engine's dump on the title, intro, warp room, memory card screen and 3 minutes of Orient
+  Express: 976 of 982 pictures come from 29 of the disc's pages; 6 (P8, 32x64) do not.
+- Those 29 pages give 976 different textures, mostly 32x32. The pages are packed: the neighbour in memory is usually another drawing, so a
+  margin taken from the page would bleed. Which textures touch on screen has to come from the scenery and model entries (not studied).
+- The display is 512x256 (title, warp room, Orient Express).
+- To capture again: enable `psx.enhancement.hd-textures` in `build-release/mods/state.toml` with `dump = "true"` and a pack folder.
+
 ## Other projects
 
 Facts and ideas only until a licence is read; all those found take the USA disc (SCUS-94244):

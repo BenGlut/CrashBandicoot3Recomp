@@ -137,7 +137,7 @@ brew install cmake ninja python
 4. The launcher opens by itself and asks you to **confirm the BIOS and the disc** once more: click **Confirm BIOS and Disc**, then
    **Play**.
 
-The game is drawn at 4 times the console's resolution (1280x960) unless you change it: **Settings**, then **Display**, **Internal
+The game is drawn at 4 times the console's resolution unless you change it: **Settings**, then **Display**, **Internal
 resolution**.
 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
