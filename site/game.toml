@@ -72,7 +72,7 @@ state = "As on the console: 25 pictures a second"
 
 [[status]]
 area = "Languages other than English"
-state = "Not tested"
+state = "French, German, Spanish and Italian: title menu and a new game up to the warp room, run by a script on macOS; their levels not run"
 
 [[status]]
 area = "Controllers and sound, tried by a person"

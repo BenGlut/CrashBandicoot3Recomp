@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""search.py <out folder> <seconds>: through Toad Village by trial, in the running game (PSX_PORT). From the title it enters the level
-(the memory card must hold a save, see route.py), then keeps stretches of 50 pictures that reach new ground and retries the others from a save
+"""search.py <out folder> <seconds>: through a level of warp room 1 by trial, in the running game (PSX_PORT): Toad Village, or the level whose number LEVEL gives
+(0xE: Under Pressure, WAY=right for its swimming to the right). From the title it enters the level (the memory card must hold a save, see route.py), then keeps stretches of 50 pictures that reach new ground and retries the others from a save
 state. It writes inputs.json and stops at <seconds> of play. FINISH=1: go on until the level is left (finish.json, state of slot 10);
 RESUME=1 goes on from that slot. LIMIT=<seconds> stops a FINISH run (2200). The result is not repeated exactly in one run without states.
 Run: tools/heavy_lock.sh crash3-search env FINISH=1 tools/run/run.sh build-release tools/run/search.py logs/finish 0"""
@@ -9,6 +9,7 @@ W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 sys.path.insert(0, f'{W}/tools/run')
 from dbg import call, frames, picture
 OUT, SECONDS = os.path.abspath(sys.argv[1]), float(sys.argv[2]); os.makedirs(OUT, exist_ok=True)
+TARGET, WAY = int(os.environ.get('LEVEL', '0xB'), 0), os.environ.get('WAY', 'up')   # the level's number (NOTES.md) and where it goes
 B = dict(up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000)
 def word(a): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(a), len=4)['hex']), 'little')
 def z(): v = word(0x80065E0C); return v - (1 << 32) if v >> 31 else v
@@ -47,8 +48,8 @@ def enter():
             if lid() == 0x02 and time.time() > end - 28: break
             time.sleep(0.5)
         print(f'walk {a},{b},{c}: level {lid():#x}', flush=True)
-        if lid() == 0x0B: break
-    else: sys.exit('FAILED: no walk led into Toad Village')
+        if lid() == TARGET: break
+    else: sys.exit(f'FAILED: no walk led into level {TARGET:#x}')
     frames(500); picture(f'{OUT}/start.png'); frames(10); state('save', 9)
 RESUME = os.environ.get('RESUME') == '1'                    # go on from the state of slot 10 that a FINISH run left
 if RESUME:
@@ -61,7 +62,7 @@ else: enter()
 def stretch(rng):
     steps, t = [], 0
     while t < 50:
-        way = rng.choice(['up'] * 9 + ['up+left', 'up+right', 'left', 'right']); r = rng.random()
+        way = rng.choice(['up'] * 9 + ['up+left', 'up+right', 'left', 'right'] if WAY == 'up' else ['right'] * 9 + ['up+right', 'down+right', 'up', 'down']); r = rng.random()
         if r < 0.3: names, n = way + '+cross', rng.randint(10, 24)
         elif r < 0.45: steps.append([way + '+square', 4]); names, n = way, 12; t += 4
         else: names, n = way, rng.randint(8, 24)
@@ -75,10 +76,10 @@ while FINISH or total() < need:
     if time.time() - start > (int(os.environ.get('LIMIT', 2200)) if FINISH else 1500): sys.exit(f'FAILED: only {total()} frames of play found before the time limit ({deaths} falls)')
     k = len(chosen); was = z(); part = stretch(rng); exactly(part)
     back = z() > was + 300                                   # the camera jumped back: Crash fell and started again
-    bad = lid() != 0x0B or back or (not far(place(), places) if FINISH else was - z() < 150)
+    bad = lid() != TARGET or back or (not far(place(), places) if FINISH else was - z() < 150)
     if FINISH and bad and not back:                  # standing still may be the end of the level: give it the time to leave
         frames(150)
-        if lid() != 0x0B:
+        if lid() != TARGET:
             chosen.append([part + [['', 150]], z()]); frames(200); picture(f'{OUT}/ended.png'); frames(10)
             json.dump(dict(steps=[s for p, _ in chosen for s in p], z=[q for _, q in chosen]), open(f'{OUT}/finish.json', 'w'))
             state('save', 10); print(f'LEVEL LEFT: level {lid():#x} after {total()} frames, {deaths} falls', flush=True); break

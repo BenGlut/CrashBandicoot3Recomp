@@ -85,7 +85,7 @@
 | **Windows** | The kit's setup program starts on a clean GitHub runner; the game was not built or played |
 | **Linux** | Kit built, not tried |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS comes with the kit |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> **Languages** | The title menu has a language choice; only English was run |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> **Languages** | The title menu has a language choice. English is what was played through; French, German, Spanish and Italian were run by a script up to the warp room |
 | **Not tested** | Other levels, bosses, credits, the Spyro demo code, controllers |
 
 This is a **first version**. Scripts played it; no person has played it yet. No widescreen, no higher frame rate and no HD textures:

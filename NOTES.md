@@ -80,6 +80,11 @@ The engine takes a wider aspect on the PlayStation only from a mod: a few-line p
   differently (pads cut at the bottom), cause not checked.
 - The HUD stays where it is in 4:3. Not checked: other levels, cutscenes, speed.
 
+## Languages (2026-12-26, Mac mini)
+
+`route.py lang <n>` (1 Spanish, 2 French, 3 German, 4 Italian): the title, the language moved n times, New Game, the warp room. All four
+arrived, 0 unknown calls. Their levels and texts further on were not run.
+
 ## Other projects
 
 Facts and ideas only until a licence is read; all those found take the USA disc (SCUS-94244):
