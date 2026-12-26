@@ -69,5 +69,6 @@ tools/heavy_lock.sh crash3-save-title bash -c 'rm -rf saves-test; tools/run/run.
 tools/heavy_lock.sh crash3-soak tools/run/run.sh build-release tools/run/route.py play 31
 ```
 
-`route.py play` loads the save that `route.py save` made. `pilot.py` tries to finish Orient Express from the same save: it keeps save states
+`python3 -I tools/run/kit_audit.py <kit.zip>...` checks that a kit holds nothing from the disc (its files are read from `ISO/`), no saved
+game and no private path. `route.py play` loads the save that `route.py save` made. `pilot.py` tries to finish Orient Express from the same save: it keeps save states
 and loads them again after a death, so what it proves is that the build runs the level, not that a person plays it through. `tools/run/pad.py` keeps the game on and takes orders, to find a new route by looking.
