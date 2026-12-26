@@ -28,14 +28,14 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = "a few minutes"
+time = "2 to 3 minutes"
 memory = ""
 measured_on = "MacBook (Apple M1): generate and build from the macOS kit in 2 min 24 s, with internet for two libraries"
 
 [systems]
 macos = "played"
-windows = "untested"
-linux = "untested"
+windows = "built"
+linux = "built"
 
 [hd]
 method = "switch"
@@ -61,6 +61,26 @@ text = "HD textures 4 times larger, made on your computer from your own disc (of
 [[adds]]
 id = "widescreen"
 text = "A 16:9 picture with more of the scene on both sides (off by default)"
+
+[[controls]]
+pad = "D-pad"
+action = "Move; choose in the menus"
+
+[[controls]]
+pad = "Cross"
+action = "Jump; confirm in the menus"
+
+[[controls]]
+pad = "Square"
+action = "Spin"
+
+[[controls]]
+pad = "Circle"
+action = "Crouch, slide"
+
+[[controls]]
+pad = "Start"
+action = "Pause"
 
 [[status]]
 area = "Title menu, New Game, intro, warp room"
