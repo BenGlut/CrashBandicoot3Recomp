@@ -1,6 +1,6 @@
 # Crash Bandicoot 3 - Warped (Europe (PAL)): notes
 
-"Read" means read in the code or on the disc; nothing here was seen in a running game yet, unless it says so.
+"Read" means read in the code or on the disc; "seen" means seen in the running game (macOS, Mac mini M4, by script).
 
 ## Disc
 
@@ -35,6 +35,17 @@ python3 -I tools/study/psxstudy.py refs work/disc/SCES_014.20 0x80017B88 0x80072
 python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
 ```
 
+## Memory (seen)
+
+| Address | What |
+|---|---|
+| 0x80060C1C | number of the loaded level, the number of its file: 0x3C title, 0x28 intro, 0x02 warp room and Load/Save screen, 0x0A Orient Express |
+| 0x800AD42C | lives, times 256, while a level runs (found by watching it drop at a death, and by writing it) |
+
+- The interpreter runs about 9,000 instructions a second in Orient Express (under 0.1 % of the machine): the level scripts' code needs no
+  translation for speed. The game holds 50 VBlanks and 25 pictures a second there.
+- The tiger level is not finished by jumping at random: the holes need timed jumps.
+
 ## Other projects
 
 Facts and ideas only until a licence is read; all those found take the USA disc (SCUS-94244):
@@ -53,4 +64,8 @@ Start one only if the one before ended with 0.
 tools/heavy_lock.sh crash3-gen tools/run/generate.sh
 tools/heavy_lock.sh crash3-build tools/run/build.sh
 tools/heavy_lock.sh crash3-title tools/run/run.sh build-release tools/run/first_run.py
+tools/heavy_lock.sh crash3-save-title bash -c 'rm -rf saves-test; tools/run/run.sh build-release tools/run/route.py save'
+tools/heavy_lock.sh crash3-soak tools/run/run.sh build-release tools/run/route.py play 31
 ```
+
+`route.py play` loads the save that `route.py save` made. `tools/run/pad.py` keeps the game on and takes orders, to find a new route by looking.

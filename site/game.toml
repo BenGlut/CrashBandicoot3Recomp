@@ -6,7 +6,7 @@ year = 1998
 serial = "SCES-01420"
 region = "Europe (PAL)"
 languages = ["en", "fr", "de", "es", "it"]
-summary = "Crash Bandicoot 3 - Warped, from your own disc."
+summary = "Warped on your computer, native code built from your own European disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -27,18 +27,26 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
-memory = ""
-measured_on = ""
+time = "a few minutes"
+memory = "not measured"
+measured_on = "Mac mini M4: generate and build in under 2 minutes, from a project folder, not yet from a kit"
 
 [systems]
-macos = "not tested"
-windows = "not tested"
-linux = "not tested"
+macos = "built"
+windows = "untested"
+linux = "untested"
 
 [[status]]
-area = "The whole game"
-state = "Not tested yet"
+area = "Title menu, New Game, intro, warp room"
+state = "Run by test scripts on macOS, not played by a person"
+
+[[status]]
+area = "Saving and loading on the memory card"
+state = "Run by test scripts on macOS"
+
+[[status]]
+area = "Levels and bosses"
+state = "One level entered and ridden, none finished"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "No level has been finished in the tests yet."
