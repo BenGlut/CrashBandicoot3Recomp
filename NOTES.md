@@ -40,7 +40,7 @@ python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
 | Address | What |
 |---|---|
 | 0x80060C1C | number of the loaded level, the number of its file: 0x3C title, 0x28 intro, 0x02 warp room and Load/Save screen, 0x0A Orient Express |
-| 0x800AD42C | lives, times 256, while a level runs (found by watching it drop at a death, and by writing it) |
+| 0x800AD42C | times 256: dropped with a death on Orient Express, so it looked like the lives; writing 99 there in Toad Village did not change the number on screen (3 after a fall): do not rely on it |
 | 0x80065E0C | in Orient Express, the position along the ride: goes down as it advances, stops at a fall or a hit |
 
 - The interpreter runs about 9,000 instructions a second in Orient Express (under 0.1 % of the machine): the level scripts' code needs no

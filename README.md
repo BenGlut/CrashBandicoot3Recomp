@@ -23,8 +23,8 @@ Crash Bandicoot 3 - Warped for the PlayStation (Europe (PAL), disc SCES-01420), 
 
 | | | |
 |:---:|:---:|:---:|
-| <img src="docs/screenshots/title.png" alt="The title menu"> | <img src="docs/screenshots/warp-room.png" alt="Crash in the first warp room"> | <img src="docs/screenshots/level-1.png" alt="The start of Toad Village, with two crates on the path"> |
-| <img src="docs/screenshots/level-2.png" alt="The Great Wall, the start of Orient Express"> | <img src="docs/screenshots/level-3.png" alt="Crash rides the tiger on the Great Wall"> | <img src="docs/screenshots/save.png" alt="The save screen of the memory card"> |
+| <img src="docs/screenshots/title.png" alt="The title menu"> | <img src="docs/screenshots/warp-room.png" alt="Crash on the pads of the first warp room, under Orient Express"> | <img src="docs/screenshots/level-1.png" alt="Crash runs along the water in Toad Village"> |
+| <img src="docs/screenshots/level-2.png" alt="Crash runs towards the tents of Toad Village"> | <img src="docs/screenshots/level-3.png" alt="Crash beside a checkpoint crate and a pit"> | <img src="docs/screenshots/save.png" alt="The save screen of the memory card"> |
 
 <p align="center"><sub>Pictures from this port, at the original resolution.</sub></p>
 
