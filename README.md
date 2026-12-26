@@ -33,7 +33,7 @@ Crash Bandicoot 3 - Warped for the PlayStation (Europe (PAL), disc SCES-01420), 
 | Area | State |
 |---|---|
 | **Start** | Title menu, New Game, intro and warp room, reached on macOS by script |
-| **Levels** | Toad Village and Orient Express are entered and played by script; **no level was played from start to end** |
+| **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished |
 | **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
 | **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
 | **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub |

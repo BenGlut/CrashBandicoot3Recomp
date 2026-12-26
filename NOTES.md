@@ -72,3 +72,10 @@ tools/heavy_lock.sh crash3-soak tools/run/run.sh build-release tools/run/route.p
 `python3 -I tools/run/kit_audit.py <kit.zip>...` checks that a kit holds nothing from the disc (its files are read from `ISO/`), no saved
 game and no private path. `route.py play` loads the save that `route.py save` made. `pilot.py` tries to finish Orient Express from the same save: it keeps save states
 and loads them again after a death, so what it proves is that the build runs the level, not that a person plays it through. `tools/run/pad.py` keeps the game on and takes orders, to find a new route by looking.
+
+## A level finished by trial (2026-12-26, project build on the Mac mini)
+
+`tools/run/search.py` goes through Toad Village by trial from save states: stretches of 50 pictures, kept when the camera
+reaches new ground, retried after a fall. It left the level after 5443 pictures of input, with 56 falls retried, in 13 minutes of search.
+The warp room then showed the crystal of Toad Village, and the save screen 1 % and 1 crystal; saved on the card. The same inputs replayed in
+one run from the start of the level do not finish it (Crash falls near picture 2800): a long run is not repeated exactly.
