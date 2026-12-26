@@ -77,19 +77,19 @@
 | Area | State |
 |---|---|
 | **Start** | Title menu, New Game, intro and warp room, reached on macOS by script |
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
-| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
-| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub |
-| **macOS** | Kit unpacked, built by the two commands below and run by script (Apple M1); the setup window itself was not tried |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub. The game saved after Toad Village on the project's build loaded in that kit: 1 %, 1 crystal |
+| **macOS** | On an Apple M1, a script clicked through the first start of the unpacked kit (**Generate & rebuild**, **Confirm BIOS and Disc**, **Play**) up to the title screen. Choosing the disc in the file dialog was not tried |
 | **Windows** | The kit's setup program starts on a clean GitHub runner; the game was not built or played |
 | **Linux** | Kit built, not tried |
-| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS comes with the kit |
-| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The title menu has a language choice; only English was run |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS comes with the kit |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> **Languages** | The title menu has a language choice; only English was run |
 | **Not tested** | Other levels, bosses, credits, the Spyro demo code, controllers |
 
 This is a **first version**. Scripts played it; no person has played it yet. No widescreen, no higher frame rate and no HD textures:
-the game runs as on the console, 25 pictures a second. Tell us how far you get:
+the game plays as on the console, 25 pictures a second, drawn at 4 times its resolution by default. Tell us how far you get:
 [open an issue](https://github.com/BenGlut/CrashBandicoot3Recomp/issues) with your system and the place in the game.
 
 ## Play in four steps
@@ -134,7 +134,11 @@ brew install cmake ninja python
 2. In the setup window, click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
 3. Click **Generate & rebuild** and wait: **2 to 3 minutes** on an Apple Silicon Mac (measured on an M1). The first build needs an
    internet connection: it fetches the sources of two small libraries (libwebp and lz4).
-4. The launcher opens by itself. Start the game.
+4. The launcher opens by itself and asks you to **confirm the BIOS and the disc** once more: click **Confirm BIOS and Disc**, then
+   **Play**.
+
+The game is drawn at 4 times the console's resolution (1280x960) unless you change it: **Settings**, then **Display**, **Internal
+resolution**.
 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
 settings in the setup window. Keep a copy of them before you change version.

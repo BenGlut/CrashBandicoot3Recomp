@@ -73,6 +73,13 @@ tools/heavy_lock.sh crash3-soak tools/run/run.sh build-release tools/run/route.p
 game and no private path. `route.py play` loads the save that `route.py save` made. `pilot.py` tries to finish Orient Express from the same save: it keeps save states
 and loads them again after a death, so what it proves is that the build runs the level, not that a person plays it through. `tools/run/pad.py` keeps the game on and takes orders, to find a new route by looking.
 
+## The first start of a kit (2026-12-26, macOS)
+
+After "Generate & rebuild" the program starts again with only `--launcher`: `--disc` and `--debug-port` are dropped, and it asks to
+"Confirm BIOS and Disc". To script a first start, give the disc with `--disc`, set `PSX_DEBUG_SERVER=1` (the port is then the build's
+default) and pass the clicks in `LNG_SCRIPT`: the same script runs again in the second program. `--hidden-window` starts no launcher;
+`PSX_HIDDEN_WINDOW=1` hides the game's window and keeps it.
+
 ## A level finished by trial (2026-12-26, project build on the Mac mini)
 
 `tools/run/search.py` goes through Toad Village by trial from save states: stretches of 50 pictures, kept when the camera
