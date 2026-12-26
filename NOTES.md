@@ -58,7 +58,10 @@ of the OpenGL renderer alike.
   draws the whole quad. From four walks on the quad is no longer followed.
 - Not the recompiled code: with every game instruction interpreted, the same save state gives the same far-ground polygons and the same
   black pixels. Not the projection: 14,762 captured vertices computed again from the published description of the processor, no difference.
-- Not checked: a console or a second emulator, and the other geometry operations (area, depth average, matrix products).
+- Not the geometry unit: every access of two pictures at that place traced and replayed in a second model written from the published
+  description (13,088 commands: perspective, area, depth average, matrix products, depth cue; 837,632 registers after them and 36,811
+  values read by the game): no difference.
+- Not compared with a console or a second emulator.
 
 ## Textures (study for HD, 2026-12-26)
 
