@@ -41,6 +41,7 @@ python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
 |---|---|
 | 0x80060C1C | number of the loaded level, the number of its file: 0x3C title, 0x28 intro, 0x02 warp room and Load/Save screen, 0x0A Orient Express |
 | 0x800AD42C | lives, times 256, while a level runs (found by watching it drop at a death, and by writing it) |
+| 0x80065E0C | in Orient Express, the position along the ride: goes down as it advances, stops at a fall or a hit |
 
 - The interpreter runs about 9,000 instructions a second in Orient Express (under 0.1 % of the machine): the level scripts' code needs no
   translation for speed. The game holds 50 VBlanks and 25 pictures a second there.
@@ -68,4 +69,5 @@ tools/heavy_lock.sh crash3-save-title bash -c 'rm -rf saves-test; tools/run/run.
 tools/heavy_lock.sh crash3-soak tools/run/run.sh build-release tools/run/route.py play 31
 ```
 
-`route.py play` loads the save that `route.py save` made. `tools/run/pad.py` keeps the game on and takes orders, to find a new route by looking.
+`route.py play` loads the save that `route.py save` made. `pilot.py` tries to finish Orient Express from the same save: it keeps save states
+and loads them again after a death, so what it proves is that the build runs the level, not that a person plays it through. `tools/run/pad.py` keeps the game on and takes orders, to find a new route by looking.
