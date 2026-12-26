@@ -89,7 +89,9 @@
 | **Not tested** | Other levels, bosses, credits, the Spyro demo code, controllers |
 
 This is a **first version**. Scripts played it; no person has played it yet. No widescreen, no higher frame rate and no HD textures:
-the game plays as on the console, 25 pictures a second, drawn at 4 times its resolution by default. Tell us how far you get:
+the game plays as on the console, 25 pictures a second, drawn at 4 times its resolution by default. Thin black gaps can show in the ground far
+away (seen in Toad Village): the game itself leaves a triangle out at that distance, so the port does not correct it; it was not compared
+with a console. Tell us how far you get:
 [open an issue](https://github.com/BenGlut/CrashBandicoot3Recomp/issues) with your system and the place in the game.
 
 ## Play in four steps

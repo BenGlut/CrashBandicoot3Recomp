@@ -47,6 +47,19 @@ python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
   translation for speed. The game holds 50 VBlanks and 25 pictures a second there.
 - The tiger level is not finished by jumping at random: the holes need timed jumps.
 
+## Black gaps in the far ground (2026-12-26, Mac mini, Toad Village)
+
+One-line black strips beside the goose, 219 pure black pixels in the window looked at, in the console-resolution picture of the software and
+of the OpenGL renderer alike.
+
+- 162 of the pixels are covered by no polygon the game sends (the captured drawing commands of three pictures).
+- The hole followed: a ground quad A(-376,-400,-3451) B(524,-404,-3451) C(676,-400,-3599) D(-376,-400,-3599), in its own coordinates. At
+  the start of the level the game projects and draws ACD only; B is never projected for that piece. Two and three short walks forward, it
+  draws the whole quad. From four walks on the quad is no longer followed.
+- Not the recompiled code: with every game instruction interpreted, the same save state gives the same far-ground polygons and the same
+  black pixels. Not the projection: 14,762 captured vertices computed again from the published description of the processor, no difference.
+- Not checked: a console or a second emulator, and the other geometry operations (area, depth average, matrix products).
+
 ## Textures (study for HD, 2026-12-26)
 
 - **Where:** texture chunks (type 1) of the level archives: 65,536 bytes of raw video memory each, palettes included. 374 chunks in 46

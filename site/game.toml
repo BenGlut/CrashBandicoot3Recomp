@@ -83,3 +83,6 @@ text = "Only one level, Toad Village, was finished in the tests, by a script wit
 
 [[known_issues]]
 text = "The setup needs Python 3.11 or newer first on the PATH; the 3.9 that comes with macOS stops the build."
+
+[[known_issues]]
+text = "Thin black gaps can show in the ground far away (seen in Toad Village): the game itself leaves a triangle out at that distance. Not compared with a console."
