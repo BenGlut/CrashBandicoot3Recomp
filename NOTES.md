@@ -103,10 +103,16 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   of the textured draws, 04 71.6 to 99.3 %, 03 84.0 to 99.0 %, same speed. Over 1500 VBlanks from the warp room: 0F 97.4 to 99.9 %, 15
   95.3 to 99.6 %, 1B 99.4 to 100 %.
 - **Coverage** (`docs/hd-coverage.json`, 1024, `tools/run/coverage.py`): 99.0 % of the textured draws over all scenes; each at 97 to
-  100 % but 18, 80.6 % (cause not found). Before the water lists were read: 0D 24, 19 13, 21 37, 27 48 %. The levels are one run of all of
+  100 % but 18, 80.6 % (its water: see the next point). Before the water lists were read: 0D 24, 19 13, 21 37, 27 48 %. The levels are one run of all of
   them with the 11,628 pictures (2B not reached; its figure, the menus, intro and warp room are from the run before, with 11,608).
   Footprint after each level of that run: 1,635 to 1,809 MB. A level asked right after another, without the warp room, counts much less (0E: 55 %): measure as a player
   goes. Level 2B draws almost nothing and then refuses the warp room; 2C draws as little.
+- **A scrolling texture** is described once for each position of its window: the water of level 18 gave 205 crops on 64x60 texels of one
+  upload, and the engine gives up on a draw that more than 64 crops touch (`hashed_texture_pack.cpp`, `kMaxParts`), so it stayed original.
+  From 32 crops on one spot the tool now makes the one crop that holds them all (pack version 3, 10,975 pictures instead of 11,628). Mac
+  mini (M4), same script, 43 scenes: 98.95 to 99.88 %, 18 80.6 to 100 %, 0F to 99.9 %, 19, 13, 16, 0E to 100 %, lowest 99.3 % (03). Not
+  done: a pack built by the launcher with this tool, the four other languages' menus, 2C counted by the same path as before (it cannot
+  follow 2B), a look at the other levels' pictures. `docs/hd-coverage.json` still holds the 0.2.0 counts.
 - **Long run** (`tools/run/soak.py`), Mac mini (M4), 4x, 30 minutes: 8 in arena 04, then ten levels entered from the warp room. 49.73 to
   49.76 steps a second, two sound underruns, footprint 1.61 to 1.84 GB, 95th percentile frame 44 to 51 ms (25 pictures a second). The
   same arena with the default 0: 69 to 77 % of the draws in HD instead of 99 %, footprint about 20 to 40 MB less, same speed and frame times.

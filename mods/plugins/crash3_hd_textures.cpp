@@ -27,7 +27,7 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "crash3_hdpack.py";
-constexpr int kToolVersion = 2; /* VERSION in crash3_hdpack.py */
+constexpr int kToolVersion = 3; /* VERSION in crash3_hdpack.py */
 
 struct Pack {
     bool present = false, ours = false, ai_failed = false;

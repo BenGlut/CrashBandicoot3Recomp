@@ -4,7 +4,7 @@ The level archives (*.NSF) hold 64 KiB chunks. A texture page is a chunk (256 x 
 is described by 12 bytes, (u0 v0 clut) (u1 v1 page) (u2 v2 u3 v3): in scenery entries (item 4) and models (item 3) the page word's bits 10-12
 pick one of the entry's pages; in script animations (item 5) a page's id comes first, then 16-byte records (colour and code, then the 12 bytes).
 The ground seen from a plane and the water under a jet ski are entries of their own (type 17): a page's id, then 16-byte records."""
-import os, re, struct
+import collections, os, re, struct
 from xxh3 import xxh3
 
 class Disc:
@@ -85,6 +85,26 @@ def records(pages, found):
                     if len(items) != 2: b = b & ~0x600000 | 0x200000    # water: stored as opaque (3), drawn added (1)
                     yield page, (a, b, c)
 
+PILE = 32        # pictures on one spot from which a pile becomes one picture; the engine gives up on a draw that more than 64 of them touch
+
+def whole(rects):
+    """-> the crops to make for one page and palette, rects being (x, y, width, height). A scrolling texture is described once for each position
+    of its window: up to 205 crops on top of each other (the water of level 0x18, which then stayed original). Such a pile becomes the one crop
+    that holds them all; any other crop is left as described."""
+    piles = []                                              # [(box, members)]: crops that touch, directly or through others
+    for x, y, w, h in sorted(rects):
+        box = x, y, x + w, y + h; members = [(x, y, w, h)]; rest = []
+        for other, more in piles:
+            if box[0] < other[2] and other[0] < box[2] and box[1] < other[3] and other[1] < box[3]:
+                box = min(box[0], other[0]), min(box[1], other[1]), max(box[2], other[2]), max(box[3], other[3]); members += more
+            else: rest.append((other, more))
+        piles = rest + [(box, members)]
+    out = []
+    for (left, top, right, bottom), members in piles:
+        high = collections.Counter((i, j) for x, y, w, h in members for i in range(x // 4, (x + w + 3) // 4) for j in range(y // 4, (y + h + 3) // 4))
+        out += [(left, top, right - left, bottom - top)] if max(high.values()) > PILE else members
+    return sorted(out)
+
 def textures(disc, progress=lambda done, total: None):
     """-> {name under which the engine asks for it: (width, height, semi-transparent, 15-bit colours)}; a colour of 0 is a hole, bit 15 marks a
     colour of a see-through texture that is blended"""
@@ -93,7 +113,7 @@ def textures(disc, progress=lambda done, total: None):
     for i, path in enumerate(archives):
         progress(i, len(archives)); pages, found = entries(disc.read(path)); every.update(pages); loaded.append(found)
     hashes = {k: '%016X' % xxh3(v) for k, v in every.items()}; words = {k: struct.unpack('<32768H', v) for k, v in every.items()}
-    out = {}; palettes = {}; cut = {}
+    out = {}; palettes = {}; cut = {}; groups = {}
     for found in loaded:
         for page, (a, b, c) in records(every, found):
             if page not in every: continue
@@ -107,13 +127,16 @@ def textures(disc, progress=lambda done, total: None):
             X = (mode & 3) * 64 * ppw + left; W = right - left; H = bottom - top
             cx, cy = (clut & 63) * 16, clut >> 6
             if X + W > 256 * ppw or bottom > 128 or cy > 127 or cx + size > 256 or W < 4 or H < 2: continue
-            m = words[page]; at = page, depth, X, top, W, H
+            groups.setdefault((page, depth, mode & 0x60 != 0x60, cy, cx), set()).add((X, top, W, H))
+    for (page, depth, semi, cy, cx), rects in groups.items():
+        ppw = 4 if depth == 0 else 2; size = 16 if depth == 0 else 256; m = words[page]
+        for X, top, W, H in whole(rects):
+            at = page, depth, X, top, W, H
             if at not in cut:
                 index = [m[(top + j) * 256 + (X + i) // ppw] >> ((X + i) % ppw * (16 // ppw)) & (size - 1) for j in range(H) for i in range(W)]
                 cut[at] = index, max(index)
             index, high = cut[at]; key = page, cy, cx, high
             if key not in palettes: palettes[key] = '%016X' % xxh3(struct.pack('<%dH' % (high + 1), *m[cy * 256 + cx:cy * 256 + cx + high + 1]))
-            semi = mode & 0x60 != 0x60
             name = 'texupload-%sP%d-%s-%s-256x128-%d-%d-%dx%d-P0-%d.png' % ('ST' if semi else '', 4 if depth == 0 else 8, hashes[page],
                                                                           palettes[key], X, top, W, H, high)
             if name in out: continue

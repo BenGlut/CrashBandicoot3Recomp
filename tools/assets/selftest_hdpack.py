@@ -73,7 +73,14 @@ def image(path):
 def launch(disc, out, *more):                          # the launcher keeps stdin open until the player cancels
     return subprocess.Popen([sys.executable, '-I', '-B', TOOL, disc, '--out', out, '--jobs', '2', '--launcher', *more], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 
+def piles():
+    """a window that scrolls over a drawing is described once a position: past the limit the pile becomes the one crop that holds it"""
+    slide = [(0, 68 + i, 64, 60 - i) for i in range(48)]; apart = [(128, 0, 16, 16), (136, 0, 16, 16)]
+    assert t.whole(slide + apart) == [(0, 68, 64, 60)] + apart, t.whole(slide + apart)
+    assert t.whole(slide[:t.PILE]) == sorted(slide[:t.PILE]), 'a pile that the engine can draw was changed'
+
 def main():
+    piles()
     with tempfile.TemporaryDirectory() as folder:
         disc = os.path.join(folder, 'disc.bin'); expected = image(disc); found = t.textures(t.Disc(disc))
         assert len(found) == expected and expected >= 1000, 'the reader found %d textures of %d' % (len(found), expected)

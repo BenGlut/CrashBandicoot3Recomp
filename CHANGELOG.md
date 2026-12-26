@@ -2,6 +2,14 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 - not released
+
+### Fixed
+
+- HD textures: level 18 kept the original picture on about one textured shape in five, because of its water. The pack is made again at
+  the next start. Counted by script on a Mac mini (M4) with the 0.2.0 program and the corrected pack: level 18 80.6 to 100 %, level 0F
+  97.4 to 99.9 %, level 19 98.3 to 100 %, all the scenes counted 98.95 to 99.88 %, the lowest 99.3 %.
+
 ## 0.2.0 - 2026-12-26
 
 ### Added
