@@ -1,9 +1,53 @@
-# Crash Bandicoot 3 - Warped Recompiled
+<h1 align="center">Crash Bandicoot 3 - Warped Recompiled</h1>
 
-![Our logo: rings around a play sign, and the name](docs/logo.svg)
+<p align="center">
+  <b>The 1998 PlayStation platform game, running as a native program on your computer.</b><br>
+  High resolution, original speed, no BIOS to find. Built from <i>your own</i> disc.
+</p>
 
-Crash Bandicoot 3 - Warped for the PlayStation (Europe (PAL), disc SCES-01420), translated to native code for macOS, Windows and Linux with
-[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp). The game is built on your computer from your own disc.
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bandicoot-3-warped/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bandicoot-3-warped/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bandicoot-3-warped/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bandicoot-3-warped/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/CrashBandicoot3Recomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/CrashBandicoot3Recomp?label=version&color=e0503e" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/CrashBandicoot3Recomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/CrashBandicoot3Recomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="Crash spins and jumps through Toad Village. A line moves across the picture: the resolution of the console on its left, the recompiled game on its right" width="880">
+</p>
+
+<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/region.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **High resolution** | **Original speed** | **5 languages** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/crash-bandicoot-3-warped/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/crash-bandicoot-3-warped/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/crash-bandicoot-3-warped/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/crash-bandicoot-3-warped/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/crash-bandicoot-3-warped/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/crash-bandicoot-3-warped/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/crash-bandicoot-3-warped/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/crash-bandicoot-3-warped/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/crash-bandicoot-3-warped/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/crash-bandicoot-3-warped/">日本語</a>
+</p>
 
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data
@@ -26,22 +70,22 @@ Crash Bandicoot 3 - Warped for the PlayStation (Europe (PAL), disc SCES-01420), 
 | <img src="docs/screenshots/title.png" alt="The title menu"> | <img src="docs/screenshots/warp-room.png" alt="Crash on the pads of the first warp room, under Orient Express"> | <img src="docs/screenshots/level-1.png" alt="Crash runs along the water in Toad Village"> |
 | <img src="docs/screenshots/level-2.png" alt="Crash runs towards the tents of Toad Village"> | <img src="docs/screenshots/level-3.png" alt="Crash beside a checkpoint crate and a pit"> | <img src="docs/screenshots/save.png" alt="The save screen of the memory card"> |
 
-<p align="center"><sub>Pictures from this port, at the original resolution.</sub></p>
+<p align="center"><sub>Pictures from this port at 4x the resolution of the console, the default of the launcher.</sub></p>
 
 ## What works
 
 | Area | State |
 |---|---|
 | **Start** | Title menu, New Game, intro and warp room, reached on macOS by script |
-| **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished |
-| **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
-| **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
-| **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> | **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub |
 | **macOS** | Kit unpacked, built by the two commands below and run by script (Apple M1); the setup window itself was not tried |
 | **Windows** | The kit's setup program starts on a clean GitHub runner; the game was not built or played |
 | **Linux** | Kit built, not tried |
-| **BIOS** | None to find: the free OpenBIOS comes with the kit |
-| **Languages** | The title menu has a language choice; only English was run |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS comes with the kit |
+| <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> | **Languages** | The title menu has a language choice; only English was run |
 | **Not tested** | Other levels, bosses, credits, the Spyro demo code, controllers |
 
 This is a **first version**. Scripts played it; no person has played it yet. No widescreen, no higher frame rate and no HD textures:
@@ -201,3 +245,15 @@ compiled for your computer. The launcher is [recomp-ui](https://github.com/Retro
 
 Unofficial fan project. Crash Bandicoot 3 - Warped belongs to its owners; this project is not affiliated with them.
 No game data is distributed here: use a disc you own, and keep the built game for yourself.
+
+<!-- retcomm-readme-raid -->
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
+<!-- /retcomm-readme-raid -->
