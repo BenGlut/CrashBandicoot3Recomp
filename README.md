@@ -25,7 +25,7 @@
   <img src="docs/readme/hero.webp" alt="Crash spins and jumps through Toad Village. A line moves across the picture: the resolution of the console on its left, the recompiled game on its right" width="880">
 </p>
 
-<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x.</sub></p>
+<p align="center"><sub>Recorded from this port, 25 pictures a second as on the console. Left of the line: the resolution of the console. Right: the recompiled game, 4x, with the original textures.</sub></p>
 
 <div align="center">
 
@@ -78,16 +78,16 @@
 | Area | State |
 |---|---|
 | **Start** | Title menu, New Game, intro and warp room, reached on macOS by script |
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished. 38 levels and boss arenas were loaded and drawn by script for the HD count, not finished |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub. The game saved after Toad Village on the project's build loaded in that kit: 1 %, 1 crystal |
-| **macOS** | On an Apple M1, a script clicked through the first start of the unpacked kit (**Generate & rebuild**, **Confirm BIOS and Disc**, **Play**) up to the title screen. Choosing the disc in the file dialog was not tried |
+| **macOS** | With the 0.2.0 kit on a Mac mini (M4), by script: **Generate & rebuild** (under 3 minutes, build tools already installed), **Confirm BIOS and Disc**, **HD Textures** on in **Mods** (under 6 minutes), **Play**, up to the warp room drawn with the new textures. Choosing the disc in the file dialog was not tried |
 | **Windows** | The kit's setup program starts on a clean GitHub runner; the game was not built or played |
 | **Linux** | Kit built, not tried |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS comes with the kit |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> **Languages** | The title menu has a language choice. English is what was played through; French, German, Spanish and Italian were run by a script up to the warp room |
-| **Not tested** | Other levels, bosses, credits, the Spyro demo code, controllers |
+| **Not tested** | Finishing the other levels and the bosses, credits, the Spyro demo code, controllers |
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs at 25 pictures a
 second as on the console, drawn at 4 times its resolution by default. [HD textures and 16:9](#hd-textures-and-169) are switches, off
@@ -99,6 +99,12 @@ with a console. Tell us how far you get:
 ## HD textures and 16:9
 
 Both are **off** until you turn them on, in the launcher, under **Mods**.
+
+<p align="center"><img src="docs/readme/hd.webp" width="880" alt="The same moments on a desert road and on the water: original textures left of a moving line, HD textures right of it"></p>
+<p align="center"><sub>Recorded from this port by a script, the same moments twice, 25 pictures a second, 4x. Left of the line: the original textures. Right: HD Textures. The jet ski waits at the start.</sub></p>
+
+<p align="center"><img src="docs/readme/hd-still.webp" width="600" alt="The top of a crate, close up: original textures on the left, HD textures on the right"></p>
+<p align="center"><sub>The top of a crate, enlarged from the same moment: original textures (left), HD Textures (right).</sub></p>
 
 **HD Textures (from your disc).** The game's textures, made 4 times larger on your computer from your own disc. No artwork is downloaded
 or included. Turn the switch on, wait for the progress bar, then press **Play**. It is made once.
@@ -162,7 +168,7 @@ brew install cmake ninja python
 
 1. In the folder you unzipped, open **`Crash_Bandicoot_3_Warped`** (`.exe` on Windows).
 2. In the setup window, click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
-3. Click **Generate & rebuild** and wait: **2 to 3 minutes** on an Apple Silicon Mac (measured on an M1). The first build needs an
+3. Click **Generate & rebuild** and wait: **2 to 3 minutes** on an Apple Silicon Mac (measured on an M1 and an M4). The first build needs an
    internet connection: it fetches the sources of two small libraries (libwebp and lz4).
 4. The launcher opens by itself and asks you to **confirm the BIOS and the disc** once more: click **Confirm BIOS and Disc**, then
    **Play**.
@@ -206,8 +212,9 @@ their names unchanged.
 <details>
 <summary><b>"No module named 'tomllib'", or the setup stops at once</b></summary>
 
-Python is too old: it must be 3.11 or newer, and the one that comes with macOS is not. Install a newer one with
-`brew install python`, then open the game from a new Terminal window. `python3 --version` shows which one is used.
+The setup needs Python 3.11 or newer. On macOS and Linux it looks for `python3`, `python` and `python3.11` to `python3.14` by
+itself; the Python 3.9 that comes with macOS is not enough. Install a newer one (`brew install python` on macOS), then start the
+setup again.
 </details>
 
 <details>

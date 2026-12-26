@@ -30,7 +30,7 @@ linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 [build]
 time = "2 to 3 minutes"
 memory = ""
-measured_on = "MacBook (Apple M1): generate and build from the macOS kit in 2 min 24 s, with internet for two libraries"
+measured_on = "Mac mini (M4): the 0.2.0 macOS kit, from unpacking to the built program through its setup window in 2 min 51 s, build tools already installed; MacBook (Apple M1), 0.1.0 kit: 2 min 24 s, with internet for two libraries"
 
 [systems]
 macos = "played"
@@ -92,7 +92,7 @@ state = "Run by test scripts on macOS, also with the macOS kit"
 
 [[status]]
 area = "Levels and bosses"
-state = "Toad Village finished by a script with save states and retries, not in one go; the others not finished"
+state = "Toad Village finished by a script with save states and retries, not in one go; 38 levels and boss arenas loaded and drawn by script, not finished"
 
 [[status]]
 area = "HD textures"
@@ -117,7 +117,7 @@ text = "Only one level, Toad Village, was finished in the tests, by a script wit
 text = "With HD textures, level 18 keeps the original picture on about one textured shape in five."
 
 [[known_issues]]
-text = "The setup needs Python 3.11 or newer first on the PATH; the 3.9 that comes with macOS stops the build."
+text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with macOS is not enough."
 
 [[known_issues]]
 text = "Thin black gaps can show in the ground far away (seen in Toad Village): the game itself leaves a triangle out at that distance. Not compared with a console."
