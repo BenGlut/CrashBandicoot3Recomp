@@ -75,6 +75,10 @@ area = "Levels and bosses"
 state = "Toad Village finished by a script with save states and retries, not in one go; the others not finished"
 
 [[status]]
+area = "HD textures"
+state = "Menus and most levels drawn 99 to 100 % with the new textures, counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
+
+[[status]]
 area = "Speed"
 state = "As on the console: 25 pictures a second"
 

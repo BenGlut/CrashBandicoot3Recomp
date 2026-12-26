@@ -114,6 +114,10 @@ or included. Turn the switch on, wait for the progress bar, then press **Play**.
 The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRGAN, about 50 MB downloaded once). Measured on macOS
 only.
 
+**How much shows in HD.** Counted by script on a Mac mini (M4) at 4x: in the menus (five languages), the intro, the warp room and most
+levels, 99 to 100 % of what is drawn with a texture uses the new one. Thirty minutes in a row (a boss arena, then levels): no stop, 49.75
+steps a second, 1.6 to 1.85 GB of memory, two very short sound gaps.
+
 **Widescreen 16:9.** More of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every
 level.
 

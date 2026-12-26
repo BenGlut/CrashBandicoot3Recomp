@@ -96,9 +96,16 @@ the level archives by entries of type 2 (models), 3 (scenery), 11 (GOOL) and 17 
   processor instead of 28 to 36 %, footprint 1.4 to 1.7 GB instead of 0.7 GB, no sound underrun with the pack (no real sound device).
 - **The pack sets `MaxVRAMWriteSplits: 1024`** (its `config.yaml`). The engine's default, 0, forgets a whole page as soon as the game
   rewrites a part of it, and the page's textures stay original. Mac mini (M4), 4x, 300 VBlanks in the level: boss arenas 06 36.5 to 98.9 %
-  of the textured draws, 04 71.6 to 99.3 %, 03 84.0 to 99.0 %, same speed. Jet ski rides (19, 21, 27: 32 to 35 %) and level 0E (55 %,
-  measured eighth in a series) do not change: another cause, not found yet.
-- `work/` holds the measuring scripts (not in the repository).
+  of the textured draws, 04 71.6 to 99.3 %, 03 84.0 to 99.0 %, same speed. Over 1500 VBlanks from the warp room: 0F 97.4 to 99.9 %, 15
+  95.3 to 99.6 %, 1B 99.4 to 100 %.
+- **Coverage** (`docs/hd-coverage.json`, 1024, `tools/run/coverage.py`): menus, intro, warp room and levels 99 to 100 %, but for 0D 24,
+  18 81, 19 13, 21 37, 27 48 %. A level asked right after another, without the warp room, counts much less (0E: 55 %): measure as a player
+  goes. Level 2B draws almost nothing and then refuses the warp room; 2C was not counted.
+- **Long run** (`tools/run/soak.py`), Mac mini (M4), 4x, 30 minutes: 8 in arena 04, then ten levels entered from the warp room. 49.73 to
+  49.76 steps a second, two sound underruns, footprint 1.61 to 1.84 GB, 95th percentile frame 44 to 51 ms (25 pictures a second). The
+  same arena with the default 0: 69 to 77 % of the draws in HD instead of 99 %, footprint about 20 to 40 MB less, same speed and frame times.
+- **A level forced right after another can halt the game** (17 then 0E: unknown dispatch), with and without the split limit. Only a
+  script gets there; a player passes through the warp room.
 
 ## 16:9 (study, 2026-12-26, Mac mini)
 
