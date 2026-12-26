@@ -10,6 +10,10 @@ project(Crash_Bandicoot_3_Warped LANGUAGES C CXX)
 
 set(PSX_SETUP_WIZARD ON CACHE BOOL
     "First-run setup wizard + Generate & rebuild in the launcher" FORCE)
+# Without this the launcher does not make the HD pack: the switch goes on and nothing happens until Play, with no
+# progress bar. Our only preparer, crash3_hd_textures.cpp, uses no window, OpenGL or main-thread service.
+set(PSX_LAUNCHER_MOD_COMMIT_WORKER_SAFE ON CACHE BOOL
+    "Run mod preparation on the launcher's worker, with progress" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
 # Code that the game loads later (overlays) is translated ahead of time when aot/overlays.json lists it.
@@ -32,6 +36,12 @@ psxrecomp_add_game_runtime(psx-runtime
     GEN_FULL_GLOB "generated/SCES_014.20_full_*.c"
     CODEGEN_SETUP_SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/codegen_setup.c"
 )
+
+# HD textures made from the player's disc (crash3.hd-textures): it runs tools/assets/crash3_hdpack.py with the Python that builds the game.
+find_package(Python3 COMPONENTS Interpreter)
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crash3_hd_textures.cpp")
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crash3_hd_textures.cpp" PROPERTIES
+    COMPILE_DEFINITIONS "CRASH3_PYTHON=\"${Python3_EXECUTABLE}\";CRASH3_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
 
 foreach(_cfg game.toml game_options.toml)
     add_custom_command(TARGET psx-runtime POST_BUILD
