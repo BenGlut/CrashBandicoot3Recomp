@@ -50,6 +50,12 @@ overlay_cache = true
 renderer = "opengl"
 aspect_ratio = "4:3"
 
+# Used only when the 16:9 mod is on (mods/preloaded). The engine's default wide method leaves holes at the sides (the game's own screen
+# tests throw away what lies outside 4:3); compressing the 3D coordinates before the game sees them fills them.
+[widescreen]
+gte_game_mode = true
+native_wide = false
+
 [controller]
 default_mode = "digital"
 
