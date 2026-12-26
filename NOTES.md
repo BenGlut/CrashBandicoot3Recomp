@@ -90,7 +90,11 @@ uploaded. One run per picture.
 `tools/assets/crash3_hdpack.py` makes the pack from the disc; the launcher runs it (mod `crash3.hd-textures`). Textures are described in
 the level archives by entries of type 2 (models), 3 (scenery), 11 (GOOL) and 17 (ground of the flights, water of the jet ski rides).
 
-- **Pack:** 11,608 pictures, 375 MB. Both passes: 286 s on a Mac mini (M4), 411 s on a MacBook (M1), about 2 GB of memory. A second
+The water of the jet ski rides and of level 0D is a second shape of type 17: its items are lists, {u16 kind, u16 count, u32 page, count x
+(u32 colour, 3 words)}. The faces say blend mode 3 (opaque), but the game draws them added (mode 1), and every palette entry has the
+see-through bit: the tool stores them as mode 1, or the water would turn solid.
+
+- **Pack:** 11,628 pictures, about 400 MB (the timings below: 11,608 pictures, before the water was read). Both passes: 286 s on a Mac mini (M4), 411 s on a MacBook (M1), about 2 GB of memory. A second
   start reuses it.
 - **Playing, MacBook (M1) at 4x, levels 0B 0A 14 17 19 05, 60 s each:** 49.7 steps a second with and without the pack, 39 to 55 % of a
   processor instead of 28 to 36 %, footprint 1.4 to 1.7 GB instead of 0.7 GB, no sound underrun with the pack (no real sound device).
@@ -98,9 +102,11 @@ the level archives by entries of type 2 (models), 3 (scenery), 11 (GOOL) and 17 
   rewrites a part of it, and the page's textures stay original. Mac mini (M4), 4x, 300 VBlanks in the level: boss arenas 06 36.5 to 98.9 %
   of the textured draws, 04 71.6 to 99.3 %, 03 84.0 to 99.0 %, same speed. Over 1500 VBlanks from the warp room: 0F 97.4 to 99.9 %, 15
   95.3 to 99.6 %, 1B 99.4 to 100 %.
-- **Coverage** (`docs/hd-coverage.json`, 1024, `tools/run/coverage.py`): menus, intro, warp room and levels 99 to 100 %, but for 0D 24,
-  18 81, 19 13, 21 37, 27 48 %. A level asked right after another, without the warp room, counts much less (0E: 55 %): measure as a player
-  goes. Level 2B draws almost nothing and then refuses the warp room; 2C was not counted.
+- **Coverage** (`docs/hd-coverage.json`, 1024, `tools/run/coverage.py`): 99.0 % of the textured draws over all scenes; each at 97 to
+  100 % but 18, 80.6 % (cause not found). Before the water lists were read: 0D 24, 19 13, 21 37, 27 48 %. The levels are one run of all of
+  them with the 11,628 pictures (2B not reached; its figure, the menus, intro and warp room are from the run before, with 11,608).
+  Footprint after each level of that run: 1,635 to 1,809 MB. A level asked right after another, without the warp room, counts much less (0E: 55 %): measure as a player
+  goes. Level 2B draws almost nothing and then refuses the warp room; 2C draws as little.
 - **Long run** (`tools/run/soak.py`), Mac mini (M4), 4x, 30 minutes: 8 in arena 04, then ten levels entered from the warp room. 49.73 to
   49.76 steps a second, two sound underruns, footprint 1.61 to 1.84 GB, 95th percentile frame 44 to 51 ms (25 pictures a second). The
   same arena with the default 0: 69 to 77 % of the draws in HD instead of 99 %, footprint about 20 to 40 MB less, same speed and frame times.

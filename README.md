@@ -108,15 +108,16 @@ or included. Turn the switch on, wait for the progress bar, then press **Play**.
 | **Time, once** | About 5 minutes on a Mac mini (M4), 7 minutes on a MacBook (M1) |
 | **Disk** | About 400 MB |
 | **Memory while it is made** | About 2 GB |
-| **While you play** | Same speed on a MacBook (M1) at 4x, in six levels; about 1.5 GB of memory instead of 0.7 GB |
+| **While you play** | Same speed on a MacBook (M1) at 4x, in six levels; about 1.5 GB of memory instead of 0.7 GB. On a Mac mini (M4), over 38 levels and boss arenas: 1.6 to 1.85 GB |
 | **Needs** | The OpenGL renderer. For the second pass (AI), a graphics card with Vulkan or Metal; without one you get the first pass alone |
 
 The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRGAN, about 50 MB downloaded once). Measured on macOS
 only.
 
-**How much shows in HD.** Counted by script on a Mac mini (M4) at 4x: in the menus (five languages), the intro, the warp room and most
-levels, 99 to 100 % of what is drawn with a texture uses the new one. Thirty minutes in a row (a boss arena, then levels): no stop, 49.75
-steps a second, 1.6 to 1.85 GB of memory, two very short sound gaps.
+**How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room, 38
+levels and boss arenas: 99 % of what is drawn with a texture uses the new one, and each scene is at 97 to 100 %, except one. **Level 18
+stays at 81 %**: about one textured shape in five there keeps the original picture. Thirty minutes in a row (a boss arena, then levels):
+no stop, 49.75 steps a second, 1.6 to 1.85 GB of memory, two very short sound gaps.
 
 **Widescreen 16:9.** More of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every
 level.
