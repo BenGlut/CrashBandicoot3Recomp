@@ -59,6 +59,27 @@ python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
 - The display is 512x256 (title, warp room, Orient Express).
 - To capture again: enable `psx.enhancement.hd-textures` in `build-release/mods/state.toml` with `dump = "true"` and a pack folder.
 
+## HD textures: a trial on one level (2026-12-26, Mac mini, internal resolution 4x)
+
+Toad Village, 385 textures dumped from one walk (title, warp room, start of the level), each enlarged x4 under its dump name: pass 1
+(Scale2x twice) and both passes (Real-ESRGAN animevideov3 x2 on pass 1). Margins: 175 wrapped on one or both axes, 74 cut-outs filled, 136
+edge repeated. 1.49 million of 2.30 million textured draws were replaced since the start; the others were not examined. Both passes are
+clearly better on the stone walls; the sand gets softer. No new joint seen in the views looked at (not measured). No pack is made yet.
+
+Turning a pack on or off with the `hd_textures` debug command during a run replaces nothing: the engine forgets the textures already
+uploaded. One run per picture.
+
+## 16:9 (study, 2026-12-26, Mac mini)
+
+The engine takes a wider aspect on the PlayStation only from a mod: a few-line plugin calling `psx_mod_set_fixed_display_aspect(16, 9)`, and
+`[widescreen] gte_game_mode = true` so that 3D frames are not kept in 4:3 with black sides. Proportions are right.
+
+- Engine default (`native_wide`): flat colour holes at both sides in Orient Express, strips on the title and Load Game screens.
+- Compressed (`[widescreen] native_wide = false`, tried with the `ws_nw` debug command): title, Load Game and Orient Express completely
+  filled. So at these places the holes come from the game's screen tests, not from its visibility lists. The warp room was framed
+  differently (pads cut at the bottom), cause not checked.
+- The HUD stays where it is in 4:3. Not checked: other levels, cutscenes, speed.
+
 ## Other projects
 
 Facts and ideas only until a licence is read; all those found take the USA disc (SCUS-94244):

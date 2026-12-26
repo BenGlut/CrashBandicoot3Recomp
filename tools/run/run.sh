@@ -1,11 +1,12 @@
 #!/bin/bash
 # run.sh <build folder> <script.py> [arguments]: start the game hidden and silent on port 4375 with its own memory cards, run the script, stop the game.
 # A game run is heavy: tools/heavy_lock.sh crash3-first tools/run/run.sh build-release tools/run/first_run.py
+# RES=<lines> (960 for 4x) draws at more than the console's size, to compare pictures.
 # Started over SSH the game may get no window: it is then started again with --headless. The pictures come from the game's video memory, and it runs
 # as fast as it can: no speed measured there counts. GAME_WINDOW=--headless asks for that at once.
 # PSX_VSYNC=0: with the screen of the computer asleep, a picture that waits for the screen never comes and the game stops after a few frames.
 source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; mkdir -p logs/shots saves-test
-export PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1 PSX_INTERNAL_RESOLUTION=native PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
+export PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1 PSX_INTERNAL_RESOLUTION="${RES:-native}" PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
 # A second game beside a running one: PSX_PORT=<port> PSX_CARDS=<folder> give it its own port, memory cards and log.
 export PSX_PORT="${PSX_PORT:-4375}"; CARDS="${PSX_CARDS:-$W/saves-test}"; LOG=logs/game.log; [ "$PSX_PORT" = 4375 ] || LOG="logs/game-$PSX_PORT.log"; mkdir -p "$CARDS"
 listening() { lsof -nP -iTCP:"$PSX_PORT" -sTCP:LISTEN >/dev/null 2>&1; }
