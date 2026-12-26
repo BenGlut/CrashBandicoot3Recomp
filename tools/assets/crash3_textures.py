@@ -75,9 +75,15 @@ def records(pages, found):
                 if u32(R, o) in pages or (u32(R, o) & 1 and u32(R, o) >> 1 & 63 == 29 and o >= 4 and R[o - 4] in (2, 3, 4, 5)):
                     page = u32(R, o); continue
                 if page is not None and o + 16 <= len(R) and R[o + 3] in CODES: yield page, struct.unpack_from('<III', R, o + 4)
-        elif kind == 17 and len(items) == 2 and len(items[0]) >= 24:      # the ground of the flights, the water of the jet ski rides
-            R = items[0]; page = u32(R, 4)
-            for o in range(8, len(R) - 15, 16): yield page, struct.unpack_from('<III', R, o + 4)
+        elif kind == 17:                                    # the ground of the flights, the water of the jet ski rides and of level 0D
+            for k, R in enumerate(items):                   # a list: two halves (kind, count), the page, then 16 bytes a face
+                if len(R) < 24 or not (k == 0 and len(items) == 2 or len(R) == 8 + 16 * struct.unpack_from('<H', R, 2)[0] and u32(R, 4) in pages):
+                    continue
+                page = u32(R, 4)
+                for o in range(8, len(R) - 15, 16):
+                    a, b, c = struct.unpack_from('<III', R, o + 4)
+                    if len(items) != 2: b = b & ~0x600000 | 0x200000    # water: stored as opaque (3), drawn added (1)
+                    yield page, (a, b, c)
 
 def textures(disc, progress=lambda done, total: None):
     """-> {name under which the engine asks for it: (width, height, semi-transparent, 15-bit colours)}; a colour of 0 is a hole, bit 15 marks a

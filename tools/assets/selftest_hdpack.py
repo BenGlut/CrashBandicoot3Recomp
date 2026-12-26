@@ -27,7 +27,7 @@ def page():
     def put(X, Y, rows):
         for j, row in enumerate(rows):
             for i, v in enumerate(row): words[(Y + j) * 256 + (X + i) // 4] |= v << (X + i) % 4 * 4
-    put(0, 16, ball); put(32, 16, wave); put(0, 64, noise)
+    put(0, 16, ball); put(32, 16, wave); put(64, 16, wave); put(0, 64, noise)
     return struct.pack('<32768H', *words)
 
 def record(X, Y, w, h, index=0):
@@ -49,11 +49,12 @@ def archive():
     models = entry(2, [bytes(model), b'', b'', record(32, 16, 16, 16)])
     script = entry(11, [b''] * 5 + [u32(PAGE_ID) + b'\x80\x80\x80\x2c' + noise[0]])
     ground = entry(17, [u32(0, PAGE_ID) + b''.join(b'\x80\x80\x80\x2c' + r for r in noise), b''])
-    found = [scenery, models, script, ground]; at = 16 + 4 * (len(found) + 1); offsets = [at]
+    water = entry(17, [b'', struct.pack('<HHI', 2, 1, PAGE_ID) + b'\x80\x80\x80\0' + record(64, 16, 16, 16), b''])    # a list, stored opaque
+    found = [scenery, models, script, ground, water]; at = 16 + 4 * (len(found) + 1); offsets = [at]
     for e in found: offsets.append(offsets[-1] + len(e))
     chunk = struct.pack('<HHII I', 0x1234, 0, 1, len(found), 0) + u32(*offsets) + b''.join(found)
     assert len(chunk) <= 0x10000
-    return page() + chunk.ljust(0x10000, b'\0'), len(noise) + 2
+    return page() + chunk.ljust(0x10000, b'\0'), len(noise) + 3
 
 def image(path):
     """a raw disc image with one level archive in the folder S0"""
@@ -78,6 +79,7 @@ def main():
         assert len(found) == expected and expected >= 1000, 'the reader found %d textures of %d' % (len(found), expected)
         name = lambda X, Y, w: next(n for n in found if '-256x128-%d-%d-%dx%d-' % (X, Y, w, w) in n)
         ball, wave = name(0, 16, 32), name(32, 16, 16)
+        assert name(64, 16, 16).startswith('texupload-STP4-'), 'the water of the list is not marked see-through'
         out = os.path.join(folder, 'pack'); t0 = time.time(); p = launch(disc, out, *sys.argv[1:]); lines = p.stdout.read().splitlines()
         assert p.wait(600) == 0 and lines[-1].startswith(b'@1.000 '), lines[-3:]
         made = os.path.join(out, tool.IMAGES); names = sorted(os.listdir(made)); print('whole run: %d pictures, %.1f s, last %r' % (len(names), time.time() - t0, lines[-1]))
