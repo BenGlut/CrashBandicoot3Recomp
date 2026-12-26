@@ -85,6 +85,21 @@ clearly better on the stone walls; the sand gets softer. No new joint seen in th
 Turning a pack on or off with the `hd_textures` debug command during a run replaces nothing: the engine forgets the textures already
 uploaded. One run per picture.
 
+## HD textures: the whole disc (2026-12-26)
+
+`tools/assets/crash3_hdpack.py` makes the pack from the disc; the launcher runs it (mod `crash3.hd-textures`). Textures are described in
+the level archives by entries of type 2 (models), 3 (scenery), 11 (GOOL) and 17 (ground of the flights, water of the jet ski rides).
+
+- **Pack:** 11,608 pictures, 375 MB. Both passes: 286 s on a Mac mini (M4), 411 s on a MacBook (M1), about 2 GB of memory. A second
+  start reuses it.
+- **Playing, MacBook (M1) at 4x, levels 0B 0A 14 17 19 05, 60 s each:** 49.7 steps a second with and without the pack, 39 to 55 % of a
+  processor instead of 28 to 36 %, footprint 1.4 to 1.7 GB instead of 0.7 GB, no sound underrun with the pack (no real sound device).
+- **The pack sets `MaxVRAMWriteSplits: 1024`** (its `config.yaml`). The engine's default, 0, forgets a whole page as soon as the game
+  rewrites a part of it, and the page's textures stay original. Mac mini (M4), 4x, 300 VBlanks in the level: boss arenas 06 36.5 to 98.9 %
+  of the textured draws, 04 71.6 to 99.3 %, 03 84.0 to 99.0 %, same speed. Jet ski rides (19, 21, 27: 32 to 35 %) and level 0E (55 %,
+  measured eighth in a series) do not change: another cause, not found yet.
+- `work/` holds the measuring scripts (not in the repository).
+
 ## 16:9 (study, 2026-12-26, Mac mini)
 
 The engine takes a wider aspect on the PlayStation only from a mod: a few-line plugin calling `psx_mod_set_fixed_display_aspect(16, 9)`, and

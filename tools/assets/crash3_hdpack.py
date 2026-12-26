@@ -12,7 +12,10 @@ import argparse, collections, multiprocessing, os, re, shutil, struct, sys, temp
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import crash3_textures as t
 from dualpass import *
-VERSION = 1      # raise it when the pictures change: the launcher then makes the pack again
+VERSION = 2      # raise it when the pictures or the pack's settings change: the launcher then makes the pack again
+# Read by the engine in the pack's folder. Its own default, 0, forgets a whole 256 x 128 page as soon as the game rewrites a part of it, and the
+# page's textures stay original: three of the boss arenas do that all the time (36 to 84 % of their draws in HD without this, 99 % with it).
+CONFIG = 'MaxVRAMWriteSplits: 1024\n'
 IMAGES = 'replacements'
 PAGE = 1024      # the AI works on pages of this size, filled with pictures
 P = PAD
@@ -129,6 +132,7 @@ def untouched(folder):
         return all(e.name.startswith('texupload-') and e.stat().st_mtime <= at for e in os.scandir(os.path.join(folder, IMAGES)))
     except OSError: return False
 def write_made(folder, passes, failed=False, gpu=None, card=None):
+    with open(os.path.join(folder, 'config.yaml'), 'w') as f: f.write(CONFIG)
     with open(os.path.join(folder, 'made.txt'), 'w') as f:
         f.write('; Crash Bandicoot 3 HD textures, made by crash3_hdpack.py from your own disc\n; version=%d passes=%d%s gpu=%s\n' % (VERSION, passes, ' ai=failed' if failed else '', 'auto' if gpu is None else gpu))
         if card: f.write('; pass 2 on: %s\n' % card)

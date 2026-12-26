@@ -57,6 +57,7 @@
 
 - [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
+- [HD textures and 16:9](#hd-textures-and-169)
 - [Play in four steps](#play-in-four-steps)
 - [Controls](#controls)
 - [Troubleshooting](#troubleshooting)
@@ -88,11 +89,33 @@
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> **Languages** | The title menu has a language choice. English is what was played through; French, German, Spanish and Italian were run by a script up to the warp room |
 | **Not tested** | Other levels, bosses, credits, the Spyro demo code, controllers |
 
-This is a **first version**. Scripts played it; no person has played it yet. No widescreen, no higher frame rate and no HD textures:
-the game plays as on the console, 25 pictures a second, drawn at 4 times its resolution by default. Thin black gaps can show in the ground far
+This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs at 25 pictures a
+second as on the console, drawn at 4 times its resolution by default. [HD textures and 16:9](#hd-textures-and-169) are switches, off
+until you turn them on. Thin black gaps can show in the ground far
 away (seen in Toad Village): the game itself leaves a triangle out at that distance, so the port does not correct it; it was not compared
 with a console. Tell us how far you get:
 [open an issue](https://github.com/BenGlut/CrashBandicoot3Recomp/issues) with your system and the place in the game.
+
+## HD textures and 16:9
+
+Both are **off** until you turn them on, in the launcher, under **Mods**.
+
+**HD Textures (from your disc).** The game's textures, made 4 times larger on your computer from your own disc. No artwork is downloaded
+or included. Turn the switch on, wait for the progress bar, then press **Play**. It is made once.
+
+| | |
+|---|---|
+| **Time, once** | About 5 minutes on a Mac mini (M4), 7 minutes on a MacBook (M1) |
+| **Disk** | About 400 MB |
+| **Memory while it is made** | About 2 GB |
+| **While you play** | Same speed on a MacBook (M1) at 4x, in six levels; about 1.5 GB of memory instead of 0.7 GB |
+| **Needs** | The OpenGL renderer. For the second pass (AI), a graphics card with Vulkan or Metal; without one you get the first pass alone |
+
+The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRGAN, about 50 MB downloaded once). Measured on macOS
+only.
+
+**Widescreen 16:9.** More of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every
+level.
 
 ## Play in four steps
 

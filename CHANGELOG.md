@@ -4,6 +4,15 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ## 0.2.0 (not released)
 
+### Added
+
+- **HD Textures (from your disc)**, off by default: the game's textures made 4 times larger on your computer, from your own disc. Two
+  passes: a clean-up that rounds the outlines, then an AI (Real-ESRGAN, about 50 MB downloaded once) that needs a graphics card with
+  Vulkan or Metal; without one, the first pass alone. Made once, with a progress bar, before you press Play: about 5 minutes on a Mac
+  mini (M4), 7 minutes on a MacBook (M1); about 400 MB on disk, about 2 GB of memory while it is made. No artwork is in the kit. Measured on a MacBook (M1) at 4x in six levels: the same speed
+  as without it, about 1.5 GB of memory instead of 0.7 GB.
+- **Widescreen 16:9**, off by default: more of the scene on both sides.
+
 ### Changed
 
 - The engine is updated: on macOS and Linux the setup looks for Python 3.11 or newer by itself.

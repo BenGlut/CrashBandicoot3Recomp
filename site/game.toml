@@ -38,13 +38,13 @@ windows = "untested"
 linux = "untested"
 
 [hd]
-method = "none"
-switch = ""
-command = ""
-ai_pass = false
-time = ""
-size = ""
-needs = []
+method = "switch"
+switch = "HD Textures (from your disc)"
+command = "python3 tools/assets/crash3_hdpack.py \"path/to/your disc.cue\" --out build-release/mods/texture-packs/SCES-01420-dualpass --ai"
+ai_pass = true
+time = "about 5 minutes on a Mac mini (M4), 7 minutes on a MacBook (M1)"
+size = "about 400 MB"
+needs = ["OpenGL", "a graphics card with Vulkan or Metal for the second pass"]
 
 [[adds]]
 id = "computer"
@@ -53,6 +53,14 @@ text = "Warped as native code: a program of its own, not an emulator"
 [[adds]]
 id = "disc"
 text = "A free BIOS comes with the kit: no PlayStation BIOS is needed"
+
+[[adds]]
+id = "hd"
+text = "HD textures 4 times larger, made on your computer from your own disc (off by default)"
+
+[[adds]]
+id = "widescreen"
+text = "A 16:9 picture with more of the scene on both sides (off by default)"
 
 [[status]]
 area = "Title menu, New Game, intro, warp room"
