@@ -122,7 +122,9 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   49.76 steps a second, two sound underruns, footprint 1.61 to 1.84 GB, 95th percentile frame 44 to 51 ms (25 pictures a second). The
   same arena with the default 0: 69 to 77 % of the draws in HD instead of 99 %, footprint about 20 to 40 MB less, same speed and frame times.
 - **A level forced right after another can halt the game** (17 then 0E: unknown dispatch), with and without the split limit. Only a
-  script gets there; a player passes through the warp room.
+  script gets there; a player passes through the warp room. With the 0.3.0 kit (2026-12-27): written directly, 0E after 17 halted once at
+  minute 27 of a long run and once on the first try of a second one; through the warp room it held 4 times out of 4 (40 s of moves in 17,
+  90 s in 0E). A limit of the test method: a script that changes level goes through the warp room.
 
 ## 16:9 (study, 2026-12-26, Mac mini)
 
