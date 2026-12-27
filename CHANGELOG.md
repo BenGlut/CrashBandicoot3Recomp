@@ -14,6 +14,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ### Fixed
 
+- A kit unpacked over an older folder kept running the older program. The setup window now opens, says which version the folder holds, and
+  **Generate & rebuild** updates it; saves, settings and mods stay. An update whose build stopped half way asks again.
 - HD textures: right after the pack was made, **Play** was refused ("Mod catalog or saved selections changed after loading"), until you
   closed the launcher and opened it again. 0.2.0 does this.
 - HD textures: level 18 kept the original picture on about one textured shape in five, because of its water. The pack is made again at

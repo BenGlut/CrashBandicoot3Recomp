@@ -109,9 +109,6 @@ Both are **off** until you turn them on, in the launcher, under **Mods**.
 **HD Textures (from your disc).** The game's textures, made 4 times larger on your computer from your own disc. No artwork is downloaded
 or included. Turn the switch on, wait for the progress bar, then press **Play**. It is made once.
 
-If **Play** answers "Mod catalog or saved selections changed after loading", close the launcher and open it again: the pack
-is ready, and **Play** then works. This happens once, just after the pack is made.
-
 | | |
 |---|---|
 | **Time, once** | About 5 minutes on a Mac mini (M4), 7 minutes on a MacBook (M1) |
@@ -125,8 +122,8 @@ only.
 
 **How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room, 38
 levels and boss arenas: 99 % of what is drawn with a texture uses the new one, and each scene is at 97 to 100 %, except one. **Level 18
-stays at 81 %**: about one textured shape in five there keeps the original picture. Thirty minutes in a row (a boss arena, then levels):
-no stop, 49.75 steps a second, 1.6 to 1.85 GB of memory, two very short sound gaps.
+stays at 81 %**: about one textured shape in five there keeps the original picture. Thirty minutes in a row (a boss arena, then levels
+entered from the warp room): no stop, 49.5 to 49.8 steps a second, 1.05 to 1.25 GB of memory, two very short sound gaps.
 
 **Widescreen 16:9.** More of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every
 level.
@@ -181,6 +178,9 @@ resolution**.
 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
 settings in the setup window. Keep a copy of them before you change version.
+
+**A new version:** unzip it over your folder (or into a new folder, then copy your `saves` folder there), open the game and click
+**Generate & rebuild** when the setup window asks. Your saves and mods stay; with HD Textures on, the pictures are made again once.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once

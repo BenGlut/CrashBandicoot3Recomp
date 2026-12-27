@@ -1,29 +1,33 @@
-Crash Bandicoot 3 - Warped Recompiled 0.2.0: HD textures and a 16:9 picture, both off until you turn them on. For the European disc
-(SCES-01420).
+Crash Bandicoot 3 - Warped Recompiled 0.3.0: HD textures in level 18, less memory, and updating over your old folder. For the European
+disc (SCES-01420).
 
 **Install:** unpack the kit for your system, start the program, choose your own `.cue` in the setup window, then "Generate & rebuild".
-No game data and no PlayStation BIOS is included or needed (OpenBIOS is bundled). Updating: keep your `saves` folders.
+No game data and no PlayStation BIOS is included or needed (OpenBIOS is bundled).
 
-**New**
+**Updating from 0.2.0:** unpack over your folder, start the program and click "Generate & rebuild" (it asks for it). Your saves and mods
+stay, and the HD pack is made again once. Or unpack into a new folder and copy your `saves` folder there.
 
-- **HD Textures (from your disc)**: the game's textures made 4 times larger on your computer, from your own disc. In the launcher, under
-  **Mods**, turn it on, wait for the progress bar, press **Play**. It is made once.
-- **Widescreen 16:9**: more of the scene on both sides.
-- On macOS and Linux the setup now finds Python 3.11 or newer by itself.
+**Fixed**
 
-**What HD costs:** once, about 5 minutes on a Mac mini (M4) and 7 minutes on a MacBook (M1), about 400 MB of disk and 2 GB of memory. The
-second pass is an AI (Real-ESRGAN, about 50 MB downloaded once) that needs a graphics card with Vulkan or Metal. While you play: the same
-speed on a MacBook (M1) at 4x in six levels, and more memory (1.6 to 1.85 GB on a Mac mini (M4)).
+- A kit unpacked over an older one kept running the old game.
+- HD textures: right after the pack was made, **Play** was refused until you opened the launcher again.
+- HD textures: level 18 kept the original picture on about one textured shape in five, because of its water. It is now in HD.
 
-**Tested on macOS (Apple Silicon) by test scripts, not by a person:** title menu, New Game, the warp room, saving and loading on the
-memory card. Toad Village was finished with save states and retries (not in one go); Orient Express was entered and ridden, not finished.
-With HD textures, 38 levels and boss arenas were loaded and drawn (not finished): 99 % of the textured shapes use the new textures, level
-18 only 81 %. Thirty minutes in a row without a stop, with two very short sound gaps. The macOS kit of this release was unpacked, built by its setup window and run with HD Textures on, by script, on a Mac mini (M4): under 3 minutes to build, under 6 to make the textures, then the title and the warp room drawn with them.
+**Changed**
 
-**Not tested:** finishing the other levels and bosses, languages other than English past the warp room, the game on Windows and Linux (their
-kits are built and checked, not played), 16:9 level by level.
+- The game is built without the engine's diagnostic recorders, which filled memory as you played.
+- **Playable Replays** is off by default. 0.1.0 and 0.2.0 recorded every game in `saves/replays`: you can delete those files.
 
-**Known:** with HD textures, level 18 keeps the original picture on about one textured shape in five. Thin black gaps can show in the ground
-far away: the game itself leaves a triangle out at that distance.
+**Measured** by script on a Mac mini (M4), HD Textures at 4x: 30 minutes without a stop (a boss arena, then levels entered from the
+warp room), 49.5 to 49.8 steps a second (the European disc runs at 50), two very short sound gaps, 1.05 to 1.25 GB of memory (0.2.0:
+1.6 to 1.85 GB).
+
+**Tested on macOS (Apple Silicon) by scripts, not by a person:** title menu, New Game, the warp room, save and load, a 0.2.0 save after
+updating, and Toad Village finished with save states and retries.
+
+**Not tested:** finishing other levels and bosses, languages other than English past the warp room, Windows and Linux (kits built and
+checked, not played), 16:9 level by level.
+
+**Known:** thin black gaps can show in the ground far away: the game itself leaves a triangle out at that distance.
 
 Changes: CHANGELOG.md.
