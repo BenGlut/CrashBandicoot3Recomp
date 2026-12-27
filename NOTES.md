@@ -115,6 +115,9 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   follow 2B), a look at the other levels' pictures. The levels counted again with the 0.3.0
   kit and the pack it made (`docs/hd-coverage.json`): 45 scenes, 99.85 % drawn in HD, lowest 99.2 % (13), applied draws equal to matched
   draws in every one. 2B draws almost nothing (945 of 949 in HD, no picture taken), 2C does not load after it: not in the file.
+  Water filmed with the same kit (18: 250 pictures, 19: 150, original and HD on the same guest frames): from one picture to the next the
+  water changes as much with HD as without (at most 8 % more in one picture), no seam or jump seen; the dark area on the water of 19 is in
+  the original too.
 - **Long run** (`tools/run/soak.py`), Mac mini (M4), 4x, 30 minutes: 8 in arena 04, then ten levels entered from the warp room. 49.73 to
   49.76 steps a second, two sound underruns, footprint 1.61 to 1.84 GB, 95th percentile frame 44 to 51 ms (25 pictures a second). The
   same arena with the default 0: 69 to 77 % of the draws in HD instead of 99 %, footprint about 20 to 40 MB less, same speed and frame times.
