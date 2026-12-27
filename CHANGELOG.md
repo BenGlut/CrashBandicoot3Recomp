@@ -22,7 +22,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   closed the launcher and opened it again. 0.2.0 does this.
 - HD textures: level 18 kept the original picture on about one textured shape in five, because of its water. The pack is made again at
   the next start. Counted by script on a Mac mini (M4) with the 0.2.0 program and the corrected pack: level 18 80.6 to 100 %, level 0F
-  97.4 to 99.9 %, level 19 98.3 to 100 %, all the scenes counted 98.95 to 99.88 %, the lowest 99.3 %.
+  97.4 to 99.9 %, level 19 98.3 to 100 %, all the scenes counted 98.95 to 99.88 %, the lowest 99.3 %. With the 0.3.0 kit (menus in five languages, intro, warp room, 38
+  levels and boss arenas): 99.8 % of the textured shapes drawn in HD, each scene 99.2 to 100 %.
 - HD textures: on a MacBook (M1) at 4x, level 18 ran at 17 steps a second instead of 50 with 0.2.0, with gaps in the sound; with 0.3.0,
   49.7 and no gap (one minute, by script).
 

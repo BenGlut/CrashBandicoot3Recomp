@@ -112,7 +112,9 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   From 32 crops on one spot the tool now makes the one crop that holds them all (pack version 3, 10,975 pictures instead of 11,628). Mac
   mini (M4), same script, 43 scenes: 98.95 to 99.88 %, 18 80.6 to 100 %, 0F to 99.9 %, 19, 13, 16, 0E to 100 %, lowest 99.3 % (03). Not
   done: a pack built by the launcher with this tool, the four other languages' menus, 2C counted by the same path as before (it cannot
-  follow 2B), a look at the other levels' pictures. `docs/hd-coverage.json` still holds the 0.2.0 counts.
+  follow 2B), a look at the other levels' pictures. The levels counted again with the 0.3.0
+  kit and the pack it made (`docs/hd-coverage.json`): 45 scenes, 99.85 % drawn in HD, lowest 99.2 % (13), applied draws equal to matched
+  draws in every one. 2B draws almost nothing (945 of 949 in HD, no picture taken), 2C does not load after it: not in the file.
 - **Long run** (`tools/run/soak.py`), Mac mini (M4), 4x, 30 minutes: 8 in arena 04, then ten levels entered from the warp room. 49.73 to
   49.76 steps a second, two sound underruns, footprint 1.61 to 1.84 GB, 95th percentile frame 44 to 51 ms (25 pictures a second). The
   same arena with the default 0: 69 to 77 % of the draws in HD instead of 99 %, footprint about 20 to 40 MB less, same speed and frame times.
