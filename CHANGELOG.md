@@ -2,6 +2,18 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.1 - not released
+
+### Fixed
+
+- Updating over an older folder could keep parts of the older version, when that folder was installed after the new kit was made: the build
+  goes by file dates. When the version differs, everything is now compiled again.
+- macOS: a very short gap in the sound the first time a part of the game was played (the system checked a freshly compiled file while the
+  game waited for it).
+- OpenBIOS: two text functions gave wrong lengths (engine repair; no effect seen in this game).
+- A folder that was moved or copied after its setup could not be updated: the build is now configured again.
+- macOS with a Python from python.org and no certificates: the setup can now download what it needs.
+
 ## 0.3.0 - 2026-12-28
 
 ### Changed
