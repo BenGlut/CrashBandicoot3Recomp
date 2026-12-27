@@ -109,6 +109,9 @@ Both are **off** until you turn them on, in the launcher, under **Mods**.
 **HD Textures (from your disc).** The game's textures, made 4 times larger on your computer from your own disc. No artwork is downloaded
 or included. Turn the switch on, wait for the progress bar, then press **Play**. It is made once.
 
+If **Play** answers "Mod catalog or saved selections changed after loading", close the launcher and open it again: the pack
+is ready, and **Play** then works. This happens once, just after the pack is made.
+
 | | |
 |---|---|
 | **Time, once** | About 5 minutes on a Mac mini (M4), 7 minutes on a MacBook (M1) |
