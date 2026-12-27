@@ -11,15 +11,18 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - Measured by script on a MacBook (M1), HD Textures at 4x, one minute in each of seven levels (0B, 0A, 14, 17, 19, 05 and 18), 0.2.0
   then 0.3.0: memory 1.6 to 1.7 GB then 1.0 to 1.2 GB, processor 42 to 59 % then 33 to 51 % (level 18 apart: 92 % then 40 %).
 - Measured by script on a Mac mini (M4), HD Textures at 4x, 30 minutes: no stop, 49.5 to 49.8 steps a second, 1.05 to 1.25 GB of memory.
-  Sound, same machine: two gaps in 30 minutes with other work on the machine.
+  Sound, same machine: two gaps in each of two 30-minute runs, with other work beside. A very short gap in the sound can happen the
+  first time a part of the game is played on a Mac; the cause is known and repaired in the next version.
 - **Playable Replays** (under **Mods**: a recording of your buttons) is now off by default. 0.1.0 and 0.2.0 recorded every game in
   `saves/replays`: you can delete those files. If you set the option yourself, your choice is kept.
 - The engine is updated.
 
 ### Fixed
 
-- A kit unpacked over an older folder kept running the older program. The setup window now opens, says which version the folder holds, and
-  **Generate & rebuild** updates it; saves, settings and mods stay. An update whose build stopped half way asks again.
+- A kit unpacked over an older folder kept running the older program without saying so. The setup window now opens and says which
+  version the folder holds. **From 0.2.0, unzip into a new folder all the same** and copy your memory cards there: the build goes by file
+  dates, and over a 0.2.0 installed after this kit was made, the compiler the game uses while it runs stays marked 0.2.0 and compiles
+  nothing (the game's own code came out as in a new folder).
 - HD textures: right after the pack was made, **Play** was refused ("Mod catalog or saved selections changed after loading"), until you
   closed the launcher and opened it again. 0.2.0 does this.
 - HD textures: level 18 kept the original picture on about one textured shape in five, because of its water. The pack is made again at

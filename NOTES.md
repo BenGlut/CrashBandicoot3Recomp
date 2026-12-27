@@ -128,7 +128,15 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
 - **Sound of the 0.3.0 kit** (2026-12-27, Mac mini M4, 30 minutes, real sound device, game volume 0, counted by `audio_stats`): with two other
   jobs on the machine, 2 gaps, at 5 s (arena 04, just entered) and at 26 min 49 s (0D; that minute ran 49.56 steps a second, the others 49.73
   to 49.76); the device took 1801 s of sound in 1801 s.
-  Alone: being measured.
+  A second run (`crash3-030-sound2-gate`, meant to run alone, but Micro Maniacs light jobs ran beside it): 2 gaps again, at
+  2026-12-28 00:34:42 (24 min 43 s, 03) and 00:36:47 (26 min 47 s, 0D); speed 49.73 to 49.76 in every minute, `host` 1801 s in 1801 s,
+  `out.active` 1, mode `bridge-pull`. All four gaps have one cause (macOS log, `shared/stalls.py`, "THE ENGINE, known"): the game loaded
+  a code file compiled a moment before and macOS checked it first (195 to 268 ms); repaired in the engine after this version.
+- **Update over 0.2.0 by file dates** (2026-12-28, macOS kit f291eacd29b16bc6): over a 0.2.0 installed after the kit was made, the program
+  (same symbols and code size) and the generated code (116 files identical) came out as in a new folder, but
+  `psxrecomp/recompiler/build/psxrecomp_baked_codegen_hash.h` was not written again: the tool in `overlay_toolchain` answers a94a0179
+  (0.2.0) instead of aa11f0cf, so compiling while the game runs fails ("STALE RECOMPILER BINARY"). The update test had passed without
+  seeing it: a test of an update must compare with a new setup of the same zip.
 
 ## 16:9 (study, 2026-12-26, Mac mini)
 

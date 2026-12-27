@@ -86,7 +86,7 @@
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub. The game saved after Toad Village on the project's build loaded in that kit: 1 %, 1 crystal |
-| **macOS** | With the 0.3.0 kit built by GitHub on a Mac mini (M4), by script: **Generate & rebuild** (under 3 minutes, build tools already installed), **Confirm BIOS and Disc**, **HD Textures** on in **Mods**, **Play** right after, in the same launcher. The same kit unzipped over a 0.2.0 folder: the game is updated, the saved game loads, the HD pictures are made again. Choosing the disc in the file dialog was not tried |
+| **macOS** | With the 0.3.0 kit built by GitHub on a Mac mini (M4), by script: **Generate & rebuild** (under 3 minutes, build tools already installed), **Confirm BIOS and Disc**, **HD Textures** on in **Mods**, **Play** right after, in the same launcher. Unzipped over a 0.2.0 folder installed the same day: the saved game loads and the HD pictures are made again, but the compiler the game uses while it runs stays marked 0.2.0 and compiles nothing, so use a new folder. Choosing the disc in the file dialog was not tried |
 | **Windows** | The kit's setup program starts on a clean GitHub runner; the game was not built or played |
 | **Linux** | Kit built, not tried |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS comes with the kit |
@@ -128,7 +128,8 @@ only.
 levels and boss arenas: 99.8 % of what is drawn with a texture uses the new one, each scene 99 to 100 %. Level 18, whose water stayed in the original pictures in
 0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then levels entered from the warp room): no stop, 49.5 to 49.8
 steps a second, 1.05 to 1.25 GB of memory.
-Sound, same machine: two gaps in 30 minutes with other work on the machine.
+Sound, same machine: two gaps in each of two 30-minute runs, with other work beside. A very short gap in the sound can happen the first time a part of the game is played on a Mac; the cause is known and
+repaired in the next version.
 
 **Widescreen 16:9.** More of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every
 level.
@@ -196,9 +197,8 @@ resolution**.
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
 settings in the setup window. Keep a copy of them before you change version.
 
-**A new version:** on macOS, unzip it over your folder, open the game and click **Generate & rebuild** when the setup window asks: your
-saves and mods stay, and with HD Textures on the pictures are made again once. On Windows and Linux that was not tried: unzip into a new
-folder and copy your saves there. If you moved or renamed the folder after the installation, unzip into a new one too.
+**A new version:** **from 0.2.0 to 0.3.0, unzip into a new folder**, set up from your disc again and copy your memory cards from the old
+folder. Unzipped over the old one, parts of 0.2.0 can stay although the window says it is done.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
