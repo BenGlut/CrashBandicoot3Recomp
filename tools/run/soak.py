@@ -9,7 +9,7 @@ W = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 sys.path.insert(0, f'{W}/tools/run')
 from dbg import call, frames, picture
 TAG, MINUTES, FIRST = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]); OUT = f'{W}/logs'
-ROUND = [0x0B, 0x0A, 0x0E, 0x14, 0x19, 0x17, 0x1C, 0x06, 0x03, 0x0D]
+ROUND = [0x0B, 0x0A, 0x0E, 0x14, 0x19, 0x17, 0x1C, 0x06, 0x03, 0x0D, 0x18]
 B = dict(up=0x10, right=0x20, down=0x40, left=0x80, cross=0x4000, square=0x8000)
 def sh(*a): return subprocess.run(a, capture_output=True, text=True).stdout
 def word(a): return int.from_bytes(bytes.fromhex(call('read_ram', addr=hex(a), len=4)['hex']), 'little')
@@ -30,9 +30,14 @@ def ask(want):
         if level() == want: return
         if attempt == 0: stuck(f'asking {want:02X}')
     sys.exit(f'FAILED: level {want:02X} never came, the game shows {level():02X}')
+seen = {}                                                    # one picture of each place the game says it is in
 def enter(want):
     if level() != 0x02: ask(0x02); frames(300)
     ask(want); frames(100)
+    if want not in seen:
+        frames(500)
+        if level() != want: sys.exit(f'FAILED: level {want:02X} asked, the game shows {level():02X}')
+        seen[want] = f'{OUT}/soak-{TAG}-level-{level():02X}.png'; picture(seen[want]); frames(10)
 saved = sys.argv; sys.argv = ['route.py', 'room']
 try: runpy.run_path(f'{W}/tools/run/route.py', run_name='__main__')
 except SystemExit as e:
@@ -63,4 +68,6 @@ while time.time() - start < MINUTES * 60:
         if q == 0: stuck('no textured draw in the last minute')
         f0, t0, h0 = f1, t1, h1
 picture(f'{OUT}/{TAG}-end.png'); frames(20)
+print('SOAK levels seen', ' '.join(f'{x:02X}' for x in seen))
+if len({open(x, 'rb').read() for x in seen.values()}) != len(seen): sys.exit('FAILED: two levels gave the same picture')
 print('SOAK OK')
