@@ -2,7 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.3.0 - not released
+## 0.3.0 - 2026-12-27
+
+### Changed
+
+- **Playable Replays** (under **Mods**: a recording of your buttons) is now off by default. 0.1.0 and 0.2.0 recorded every game in
+  `saves/replays`: you can delete those files. If you set the option yourself, your choice is kept.
+- The engine is updated.
 
 ### Fixed
 
