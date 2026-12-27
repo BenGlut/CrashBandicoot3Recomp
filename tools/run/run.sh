@@ -7,6 +7,7 @@
 # PSX_VSYNC=0: with the screen of the computer asleep, a picture that waits for the screen never comes and the game stops after a few frames.
 source "$(dirname "$0")/env.sh"; DIR="$1"; SCRIPT="$2"; shift 2; mkdir -p logs/shots saves-test
 export PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy PSX_DEBUG_SERVER=1 PSX_INTERNAL_RESOLUTION="${RES:-native}" PSX_SUPERSAMPLE=1.0 PSX_AA_MODE=off
+[ -z "${REAL_SOUND:-}" ] || unset SDL_AUDIO_DRIVER SDL_AUDIODRIVER   # the computer's own sound device: set the game's volume to 0 first
 # A second game beside a running one: PSX_PORT=<port> PSX_CARDS=<folder> give it its own port, memory cards and log.
 export PSX_PORT="${PSX_PORT:-4375}"; CARDS="${PSX_CARDS:-$W/saves-test}"; LOG=logs/game.log; [ "$PSX_PORT" = 4375 ] || LOG="logs/game-$PSX_PORT.log"; mkdir -p "$CARDS"
 listening() { lsof -nP -iTCP:"$PSX_PORT" -sTCP:LISTEN >/dev/null 2>&1; }
