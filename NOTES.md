@@ -125,6 +125,10 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   script gets there; a player passes through the warp room. With the 0.3.0 kit (2026-12-27): written directly, 0E after 17 halted once at
   minute 27 of a long run and once on the first try of a second one; through the warp room it held 4 times out of 4 (40 s of moves in 17,
   90 s in 0E). A limit of the test method: a script that changes level goes through the warp room.
+- **Sound of the 0.3.0 kit** (2026-12-27, Mac mini M4, 30 minutes, real sound device, game volume 0, counted by `audio_stats`): with two other
+  jobs on the machine, 2 gaps, at 5 s (arena 04, just entered) and at 26 min 49 s (0D; that minute ran 49.56 steps a second, the others 49.73
+  to 49.76); the device took 1801 s of sound in 1801 s.
+  Alone: being measured.
 
 ## 16:9 (study, 2026-12-26, Mac mini)
 

@@ -10,6 +10,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   memory little by little as you played.
 - Measured by script on a MacBook (M1), HD Textures at 4x, one minute in each of seven levels (0B, 0A, 14, 17, 19, 05 and 18), 0.2.0
   then 0.3.0: memory 1.6 to 1.7 GB then 1.0 to 1.2 GB, processor 42 to 59 % then 33 to 51 % (level 18 apart: 92 % then 40 %).
+- Measured by script on a Mac mini (M4), HD Textures at 4x, 30 minutes: no stop, 49.5 to 49.8 steps a second, 1.05 to 1.25 GB of memory.
+  Sound, same machine: two gaps in 30 minutes with other work on the machine.
 - **Playable Replays** (under **Mods**: a recording of your buttons) is now off by default. 0.1.0 and 0.2.0 recorded every game in
   `saves/replays`: you can delete those files. If you set the option yourself, your choice is kept.
 - The engine is updated.

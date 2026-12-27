@@ -127,7 +127,8 @@ only.
 **How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room, 38
 levels and boss arenas: 99.8 % of what is drawn with a texture uses the new one, each scene 99 to 100 %. Level 18, whose water stayed in the original pictures in
 0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then levels entered from the warp room): no stop, 49.5 to 49.8
-steps a second, 1.05 to 1.25 GB of memory, two very short sound gaps.
+steps a second, 1.05 to 1.25 GB of memory.
+Sound, same machine: two gaps in 30 minutes with other work on the machine.
 
 **Widescreen 16:9.** More of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every
 level.
