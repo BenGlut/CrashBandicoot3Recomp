@@ -4,8 +4,9 @@ disc (SCES-01420).
 **Install:** unpack the kit for your system, start the program, choose your own `.cue` in the setup window, then "Generate & rebuild".
 No game data and no PlayStation BIOS is included or needed (OpenBIOS is bundled).
 
-**Updating from 0.2.0:** unpack over your folder, start the program and click "Generate & rebuild" (it asks for it). Your saves and mods
-stay, and the HD pack is made again once. Or unpack into a new folder and copy your `saves` folder there.
+**Updating from 0.2.0:** on macOS, unpack over your folder, start the program and click "Generate & rebuild" (it asks for it): your
+saves and mods stay, and the HD pack is made again once. On Windows and Linux, where that was not tried, unpack into a new folder and
+copy your `saves` folder there.
 
 **Fixed**
 

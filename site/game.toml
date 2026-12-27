@@ -96,7 +96,7 @@ state = "Toad Village finished by a script with save states and retries, not in 
 
 [[status]]
 area = "HD textures"
-state = "99 % of the textured shapes use the new textures over menus, warp room, 38 levels and boss arenas (level 18: 81 %), counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
+state = "99 % of the textured shapes use the new textures over menus, warp room, 38 levels and boss arenas (level 18 included since 0.3.0), counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
 
 [[status]]
 area = "Speed"
@@ -112,9 +112,6 @@ state = "Not tested"
 
 [[known_issues]]
 text = "Only one level, Toad Village, was finished in the tests, by a script with save states and retries."
-
-[[known_issues]]
-text = "With HD textures, level 18 keeps the original picture on about one textured shape in five."
 
 [[known_issues]]
 text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with macOS is not enough."
