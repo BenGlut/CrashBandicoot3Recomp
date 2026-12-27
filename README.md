@@ -118,7 +118,7 @@ or included. Turn the switch on, wait for the progress bar, then press **Play**.
 | **Time, once** | About 5 minutes on a Mac mini (M4), 7 minutes on a MacBook (M1) |
 | **Disk** | About 400 MB |
 | **Memory while it is made** | About 2 GB |
-| **While you play** | Same speed on a MacBook (M1) at 4x, in six levels; about 1.5 GB of memory instead of 0.7 GB. On a Mac mini (M4), over 38 levels and boss arenas: 1.6 to 1.85 GB |
+| **While you play** | On a MacBook (M1) at 4x, one minute in each of seven levels, by script: full speed and 1.0 to 1.2 GB of memory. 0.2.0 on the same Mac used 1.6 to 1.7 GB and ran level 18 at a third of the speed |
 | **Needs** | The OpenGL renderer. For the second pass (AI), a graphics card with Vulkan or Metal; without one you get the first pass alone |
 
 The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRGAN, about 50 MB downloaded once). Measured on macOS

@@ -100,7 +100,7 @@ state = "99 % of the textured shapes use the new textures over menus, warp room,
 
 [[status]]
 area = "Speed"
-state = "As on the console: 25 pictures a second"
+state = "As on the console: 25 pictures a second, also with HD textures at 4x on a MacBook (M1) in seven levels, measured by script"
 
 [[status]]
 area = "Languages other than English"

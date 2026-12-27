@@ -8,6 +8,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 - The setup now builds the game without the engine's diagnostic histories, which read the video memory back at each field and filled
   memory little by little as you played.
+- Measured by script on a MacBook (M1), HD Textures at 4x, one minute in each of seven levels (0B, 0A, 14, 17, 19, 05 and 18), 0.2.0
+  then 0.3.0: memory 1.6 to 1.7 GB then 1.0 to 1.2 GB, processor 42 to 59 % then 33 to 51 % (level 18 apart: 92 % then 40 %).
 - **Playable Replays** (under **Mods**: a recording of your buttons) is now off by default. 0.1.0 and 0.2.0 recorded every game in
   `saves/replays`: you can delete those files. If you set the option yourself, your choice is kept.
 - The engine is updated.
@@ -21,6 +23,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - HD textures: level 18 kept the original picture on about one textured shape in five, because of its water. The pack is made again at
   the next start. Counted by script on a Mac mini (M4) with the 0.2.0 program and the corrected pack: level 18 80.6 to 100 %, level 0F
   97.4 to 99.9 %, level 19 98.3 to 100 %, all the scenes counted 98.95 to 99.88 %, the lowest 99.3 %.
+- HD textures: on a MacBook (M1) at 4x, level 18 ran at 17 steps a second instead of 50 with 0.2.0, with gaps in the sound; with 0.3.0,
+  49.7 and no gap (one minute, by script).
 
 ## 0.2.0 - 2026-12-26
 
