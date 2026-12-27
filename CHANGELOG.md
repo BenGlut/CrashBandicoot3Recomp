@@ -6,12 +6,16 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 ### Changed
 
+- The setup now builds the game without the engine's diagnostic histories, which read the video memory back at each field and filled
+  memory little by little as you played.
 - **Playable Replays** (under **Mods**: a recording of your buttons) is now off by default. 0.1.0 and 0.2.0 recorded every game in
   `saves/replays`: you can delete those files. If you set the option yourself, your choice is kept.
 - The engine is updated.
 
 ### Fixed
 
+- HD textures: right after the pack was made, **Play** was refused ("Mod catalog or saved selections changed after loading"), until you
+  closed the launcher and opened it again. 0.2.0 does this.
 - HD textures: level 18 kept the original picture on about one textured shape in five, because of its water. The pack is made again at
   the next start. Counted by script on a Mac mini (M4) with the 0.2.0 program and the corrected pack: level 18 80.6 to 100 %, level 0F
   97.4 to 99.9 %, level 19 98.3 to 100 %, all the scenes counted 98.95 to 99.88 %, the lowest 99.3 %.
