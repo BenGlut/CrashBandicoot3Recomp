@@ -111,6 +111,9 @@ area = "Controllers and sound, tried by a person"
 state = "Not tested"
 
 [[known_issues]]
+text = "Just after the HD pack is made, the launcher can refuse to play (\"Mod catalog or saved selections changed\"). Close it and open it again: the pack is ready."
+
+[[known_issues]]
 text = "Only one level, Toad Village, was finished in the tests, by a script with save states and retries."
 
 [[known_issues]]
