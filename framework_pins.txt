@@ -1,4 +1,4 @@
-psxrecomp=973e032f (973e032f0fc49ce59e2a341c70322094f009e179) BenGlut/psxrecomp crash3-0.4.0 = kit-common-next 63ee6e9c + 1 commit: the uploads of an HD pack with one picture a texture are kept beside a save state.
+psxrecomp=c770325d (c770325de029c10b286a87973a5d0ce1e64a6220) BenGlut/psxrecomp crash3-0.4.0 = kit-common-next 63ee6e9c + 2 commits: the uploads of an HD pack with one picture a texture are kept beside a save state; another pressing accepted by its boot program keeps the ahead-of-time code (ed308049).
 recomp-ui=c40e9d5 (c40e9d59d172b690ccc05fec3c3f59acc91ba279) BenGlut/recomp-ui micro-machines-v3-kit = upstream 298a4c5 + 1 commit
 recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
 retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)
