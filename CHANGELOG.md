@@ -19,7 +19,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - The 0.4.0 Mac kit built on our own Mac, unzipped over the public 0.3.1 kit: the saved game, the settings, an own texture pack and a save
   state of 0.3.1 load.
 - With HD Textures: 100 % of level 18 in HD after loading a state of 0.4.0 (0.3.1: 96 %); menus, intro, warp room, 38 levels and boss
-  arenas: 99.7 % in HD. Level 0F: 97.4 % (0.3.0: 99.9 %), cause not known.
+  arenas: 99.7 % in HD. Level 0F counts 97.4 or 99.9 %
+  from one run to the next, with 0.3.1 too.
 - Main thread 38 to 41 % of a core, as with 0.3.1.
 - 5 minutes with nothing compiled beforehand: no gap in the sound, 49.7 steps a second. 30 minutes beside other games: no stop, 49.2 to
   49.8 steps a second, four very short gaps.

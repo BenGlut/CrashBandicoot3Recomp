@@ -18,7 +18,7 @@ texture packs stay. From older versions this kit was not tried: keep a copy of y
 **Measured** by script, HD Textures at 4x, Mac mini (M4):
 
 - Level 18 after loading a state: 100 % in HD (0.3.1: 96 %).
-- Menus, warp room, 38 levels and boss arenas: 99.7 % in HD; one level (0F) 97 % (0.3.0: 99.9 %), cause not known.
+- Menus, warp room, 38 levels and boss arenas: 99.7 % in HD; one level (0F) 97 to 99.9 % by the run, as with 0.3.1.
 - Main thread: 38 to 41 % of a core, as in 0.3.1.
 - 5 minutes with nothing compiled beforehand: 49.7 to 49.8 steps a second (the disc runs at 50), no sound gap.
 - 30 minutes with other games running on the same Mac: no stop, 49.2 to 49.8 steps a second, four very short sound gaps.

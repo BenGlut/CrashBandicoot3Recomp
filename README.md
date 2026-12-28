@@ -125,8 +125,8 @@ The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRG
 only.
 
 **How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room, 38
-levels and boss arenas, with 0.4.0: 99.7 % of what is drawn with a texture uses the new one, each scene 99 to 100 % but one level (0F) at
-97 %. Level 18, whose water stayed in the original pictures in
+levels and boss arenas, with 0.4.0: 99.7 % of what is drawn with a texture uses the new one, each scene 99 to 100 % but one level (0F), which
+counts 97 % in some runs. Level 18, whose water stayed in the original pictures in
 0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then levels entered from the warp room), with 0.4.0: no stop, 49.2 to 49.8
 steps a second, 1.06 to 1.3 GB of memory.
 With 0.4.0 and nothing compiled beforehand, 5 minutes with nothing else running: no gap in the sound; 30 minutes with other games

@@ -1,6 +1,6 @@
 {
  "version": "0.4.0",
- "where": "the 0.4.0 Mac kit built on a Mac and unzipped over the public 0.3.1 kit, with the pack 0.3.1 made (the pack tool is the same), Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it; level 0F counted 97.4 % here against 99.9 % with the 0.3.0 kit, cause not known",
+ "where": "the 0.4.0 Mac kit built on a Mac and unzipped over the public 0.3.1 kit, with the pack 0.3.1 made (the pack tool is the same), Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it; level 0F is 97.4 % here; it counts 97.4 or 99.9 % from one run to the next, with 0.3.1 as with 0.4.0",
  "scenes": {
   "start and intro": [
    475503,

@@ -117,7 +117,9 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   draws in every one. 2B draws almost nothing (945 of 949 in HD, no picture taken), 2C does not load after it: not in the file.
   Counted again with 0.4.0 (2026-12-28, Mac mini M4, same pack): 99.75 %, lowest 97.4 % (0F; 0.3.0 counted 99.9 % there, and 97.4 % was
   also the figure of 0.2.0 before the crops were merged), then 99.2 % (13); applied draws equal to matched in every scene. 2B and 2C have
-  no level picture and stay out. Cause of the 0F figure not known.
+  no level picture and stay out. The 0F figure varies from one run to the next, in 0.3.1 as in 0.4.0: levels 0B to 0F counted again on one
+  Mac mini (M4) with one pack gave 0F 97.4 % with 0.3.1, 97.4 % then 99.9 % with 0.4.0 (the other five 100 % every time). Which draws miss
+  in the low runs was not looked for.
   Water filmed with the same kit (18: 250 pictures, 19: 150, original and HD on the same guest frames): from one picture to the next the
   water changes as much with HD as without (at most 8 % more in one picture), no seam or jump seen; the dark area on the water of 19 is in
   the original too.
@@ -166,6 +168,11 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   stop, 49.21 to 49.76 (49.21 in a minute of level 04 with 15 late pictures; 0.3.1's run had such a minute in level 04 too), 1.06 to 1.28 GB, four
   gaps at 09:49:21, 09:49:36 (two) and 09:52:36. `stalls.py`: the last one is the machine (two games late in the same second); the two
   others have no cause in the system log. 0.3.1's run beside other games had five.
+- **The short gaps of that run, read from its logs** (`soak.jsonl`, `load.txt`): the machine has 16 GB; the game's resident memory fell
+  from 984 MB (minute 4) to 471 MB (minute 6, the two gaps of 09:49) and to 153 MB (minute 10, the gap of 09:52) while its footprint
+  stayed at 1.06 to 1.28 GB: the system was taking the game's memory back (compressed or swapped). The load went from 6 to 17 in the same
+  minutes, as another job started beside it. A likely cause, not proven: no gap in 5 minutes alone. If a gap comes back on a machine
+  alone, read the resident memory first.
 - **Sound of 0.3.1** (2026-12-28, Mac mini M4, empty compile cache): two runs of 5 minutes alone (levels 03 and 0D, then 04), no gap. A
   30-minute run beside other games (load up to 20) had five: 02:35:03 and 02:35:08 with several games late in the same second
   (`stalls.py`: the machine), 02:14:51, 02:15:05 and 02:35:36 with no cause in the system log. No new code file was checked by macOS on the
