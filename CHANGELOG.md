@@ -2,6 +2,17 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.4.0 - not released
+
+### Changed
+
+- **HD Textures** ask less of the processor (engine change).
+- Another pressing of the disc with the same game program is accepted by the setup.
+
+### Fixed
+
+- After a save state is loaded, textures no longer stay in the original pictures until the game loads new ones.
+
 ## 0.3.1 - 2026-12-28
 
 ### Fixed
