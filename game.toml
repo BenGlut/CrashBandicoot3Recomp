@@ -42,6 +42,8 @@ known_crc32 = [
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "generated"
 strict = true
+# Where the scenery renderers test which half of a four-sided polygon to draw (mod "Fill ground gaps").
+mod_instruction_sites = ["0x800411D4", "0x800417C4", "0x80041A48"]
 
 [runtime]
 window_title = "Crash Bandicoot 3 - Warped Recompiled"

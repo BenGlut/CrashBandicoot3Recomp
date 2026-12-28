@@ -1,0 +1,23 @@
+format_version = 11
+id = "crash3.ground"
+version = "1.0.0"
+name = "Fill ground gaps"
+author = "BenGlut"
+description = "Draws whole the four-sided pieces of scenery the game asks for in half, which closes thin black strips in the ground."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCES-01420"
+
+[[feature]]
+id = "ground"
+name = "Fill ground gaps"
+description = "Off by default. Closes the thin black strips that show in the ground far away. The game's own picture has them."
+group = "Visual"
+default_enabled = false
+
+[[plugin]]
+feature = "ground"
+id = "crash3.ground"
+netplay = "host_only"

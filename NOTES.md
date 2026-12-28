@@ -63,6 +63,22 @@ of the OpenGL renderer alike.
   values read by the game): no difference.
 - Not compared with a console or a second emulator.
 
+**Cause (2026-12-28, read from the disc's data and the game's code).** The piece is quad 454 of one scenery entry of Toad Village. The
+game does not test visibility at run time: each camera point has a precomputed list (entry type 4) of the polygons to draw, and a quad
+can be listed whole or as one of its two halves (bits 11-12 of the polygon number: 0800 or 1000 = one half, 1800 = whole). The same
+quad is whole in the list of some camera points and the half ACD in others; the renderer draws exactly that. So the hole comes from the
+disc's data, and a console should show it too (deduced, not seen on one).
+
+**Mod `crash3.ground`** (Fill ground gaps, off by default): an instruction hook at the three places of the scenery renderers that test
+those bits (0x800411D4, 0x800417C4, 0x80041A48) turns a half into the whole quad. It cannot draw a polygon that a list leaves out
+entirely. Measured on a Mac mini by script, levels 0B to 12, seven pictures each from the same save state with the mod off and on:
+
+- 0B, 0F, 11: black or background-coloured strips far away are closed (11 the most: the far end of the path). Thin strips remain there.
+- 0C, 0D: not one pixel differs. 0E, 10, 12: a few dozen pixels, nothing seen to change.
+- No picture showed something drawn over what should hide it. The counter `crash3.ground.halves` reads about 23 halves turned into quads
+  a frame on average over the run.
+- Not measured: speed, a long run, other places than the start of these levels, another system.
+
 ## Textures (study for HD, 2026-12-26)
 
 - **Where:** texture chunks (type 1) of the level archives: 65,536 bytes of raw video memory each, palettes included. 374 chunks in 46

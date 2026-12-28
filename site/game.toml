@@ -62,6 +62,10 @@ text = "HD textures 4 times larger, made on your computer from your own disc (of
 id = "widescreen"
 text = "A 16:9 picture with more of the scene on both sides (off by default)"
 
+[[adds]]
+id = "ground"
+text = "Fills the thin black gaps the game leaves in the far ground (off by default)"
+
 [[controls]]
 pad = "D-pad"
 action = "Move; choose in the menus"
@@ -117,7 +121,7 @@ text = "Only one level, Toad Village, was finished in the tests, by a script wit
 text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with macOS is not enough."
 
 [[known_issues]]
-text = "Thin black gaps can show in the ground far away (seen in Toad Village): the game itself leaves a triangle out at that distance. Not compared with a console."
+text = "Thin black gaps can show in the ground far away: the game itself leaves triangles out at that distance. The Fill ground gaps mod (off by default) closes most of those seen by script in eight levels on a Mac mini. Not compared with a console."
 
 [[known_issues]]
 text = "With HD textures on, a save state made with version 0.3.1 or older still shows a few textures in the original picture after it is loaded (level 18: 96 % instead of 100 %, measured by script)."

@@ -2,6 +2,18 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.5.0 - not released
+
+### Added
+
+- **Fill ground gaps**, under **Mods**, off by default: closes the thin black strips that show in the ground far away. The game's own
+  data draws half of some ground pieces there; the mod draws them whole. A few thin strips can remain.
+
+### Measured (by script, not by a person; Mac mini)
+
+- The start of levels 0B to 12, the same moments with the mod off and on: strips closed in 0B, 0F and 11, nothing seen to change in the
+  five others. Not measured: speed with the mod on, a long run, Windows and Linux.
+
 ## 0.4.0 - 2026-12-28
 
 ### Fixed

@@ -47,6 +47,7 @@ psxrecomp_add_game_runtime(psx-runtime
 
 # The game's own mods (mods/preloaded/packages holds their manifests).
 target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crash3_widescreen.c")
+target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/crash3_ground.c")
 
 # HD textures made from the player's disc (crash3.hd-textures): it runs tools/assets/crash3_hdpack.py with the Python that builds the game.
 find_package(Python3 COMPONENTS Interpreter)
