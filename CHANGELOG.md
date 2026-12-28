@@ -2,7 +2,7 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.3.1 - not released
+## 0.3.1 - 2026-12-28
 
 ### Fixed
 
@@ -13,6 +13,16 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - OpenBIOS: two text functions gave wrong lengths (engine repair; no effect seen in this game).
 - A folder that was moved or copied after its setup could not be updated: the build is now configured again.
 - macOS with a Python from python.org and no certificates: the setup can now download what it needs.
+
+### Measured (by script, not by a person)
+
+- Updates: the 0.3.1 kit unzipped over a 0.2.0 and over a 0.3.0 folder, both installed after that kit was made (Mac mini, M6): compiler,
+  program symbols and generated code as in a new folder (one function differs by 16 bytes: it holds the folder's path); the card save and a
+  save state of the old version load, settings and a pack of one's own stay, the HD pictures are made again.
+- Sound and speed, from an empty compile cache, nothing else running (Mac mini, M4): two runs of 5 minutes (levels 03 and 0D, then 04),
+  161 and 244 files compiled while playing, no gap in the sound, 49.7 to 49.8 steps a second.
+- 30 minutes on a Mac mini (M4) that ran other games at the same time: no stop, 49.5 to 49.8 steps a second, 1.05 to 1.3 GB of memory,
+  five short gaps in the sound (two while other games were late in the same second, three where the system log shows no cause).
 
 ## 0.3.0 - 2026-12-28
 

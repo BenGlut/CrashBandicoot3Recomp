@@ -1,5 +1,5 @@
 {
- "version": "0.3.0", "where": "the 0.3.0 kit built by GitHub and the pack it made, Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it",
+ "version": "0.3.1", "where": "the 0.3.0 kit built by GitHub and the pack it made, Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it; 0.3.1 has the same pack tool and the same pictures",
  "scenes": {
   "start and intro": [477267, 479151],
   "warp room": [191513, 192309],
@@ -52,5 +52,6 @@
  "files": {"looked_at": 99, "with_pictures": 47, "read_by_the_tool": 46},
  "left_out": [
   "a demo of another game on the disc (its own picture format; not run in this port) keeps its original pictures"
- ]
+ ],
+ "passes": {"both": 10975, "first_only": 0, "original": 0, "why": "from the pack's own report on a Mac mini (M6): every picture it makes had both passes; the pictures of the demo of another game are not read and not counted"}
 }

@@ -136,7 +136,22 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   (same symbols and code size) and the generated code (116 files identical) came out as in a new folder, but
   `psxrecomp/recompiler/build/psxrecomp_baked_codegen_hash.h` was not written again: the tool in `overlay_toolchain` answers a94a0179
   (0.2.0) instead of aa11f0cf, so compiling while the game runs fails ("STALE RECOMPILER BINARY"). The update test had passed without
-  seeing it: a test of an update must compare with a new setup of the same zip.
+  seeing it: a test of an update must compare with a new setup of the same zip. Repaired in 0.3.1: when the
+  folder's version differs, `codegen_setup.c` deletes Ninja's `.ninja_log` and `.ninja_deps` in `build-release` and in
+  `psxrecomp/recompiler/build`, so everything is compiled again (taken from the GTA port).
+- **Update test of 0.3.1** (2026-12-28, macOS kit built by GitHub, run 52190225832): an old version is installed after the kit was made, then the
+  kit is unzipped over it and set up, and the game started through the launcher (with `--no-launcher` an older HD pack is used as it is and
+  level 18 stays at 76 % in HD). Compared with a new setup of the same zip: the hash of `overlay_toolchain/psxrecomp-game`, the program's
+  symbols and code size, the generated code. From 0.2.0 and from 0.3.0 (Mac mini, M6) against a new folder (Mac mini, M4): compiler hash
+  b7e63852 (0.2.0: a94a0179, 0.3.0: aa11f0cf), 37534 symbols and 116 generated files the same; one function differs by 16 bytes, `prepare` of
+  `crash3_hd_textures.cpp`, which holds the folder's path (`CRASH3_SOURCE_DIR`). Card save and old save state load, settings stay. The one
+  "autocompile failed" line is the fragment at 0x801D7C60, in the logs of 0.2.0 and 0.3.0 too. Not tried: a moved folder, an update from 0.1.0.
+- **HD textures after a save state is loaded** (2026-12-28, Mac mini M6, by script): level 18 entered after loading the card save draws
+  100.0 % of its textured shapes with HD, 95.4 % after a state load; 0.3.0 and 0.3.1 give the same figures. Cause not looked for.
+- **Sound of 0.3.1** (2026-12-28, Mac mini M4, empty compile cache): two runs of 5 minutes alone (levels 03 and 0D, then 04), no gap. A
+  30-minute run beside other games (load up to 20) had five: 02:35:03 and 02:35:08 with several games late in the same second
+  (`stalls.py`: the machine), 02:14:51, 02:15:05 and 02:35:36 with no cause in the system log. No new code file was checked by macOS on the
+  picture's thread at any of them, so none is the cause repaired in 0.3.1. Levels 04 alone gave no gap afterwards.
 
 ## 16:9 (study, 2026-12-26, Mac mini)
 

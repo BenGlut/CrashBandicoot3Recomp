@@ -118,3 +118,6 @@ text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with 
 
 [[known_issues]]
 text = "Thin black gaps can show in the ground far away (seen in Toad Village): the game itself leaves a triangle out at that distance. Not compared with a console."
+
+[[known_issues]]
+text = "With HD textures on, after a save state is loaded a few textures stay in the original picture (level 18: 95 % instead of 100 %, measured by script)."
