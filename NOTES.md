@@ -115,6 +115,9 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   follow 2B), a look at the other levels' pictures. The levels counted again with the 0.3.0
   kit and the pack it made (`docs/hd-coverage.json`): 45 scenes, 99.85 % drawn in HD, lowest 99.2 % (13), applied draws equal to matched
   draws in every one. 2B draws almost nothing (945 of 949 in HD, no picture taken), 2C does not load after it: not in the file.
+  Counted again with 0.4.0 (2026-12-28, Mac mini M4, same pack): 99.75 %, lowest 97.4 % (0F; 0.3.0 counted 99.9 % there, and 97.4 % was
+  also the figure of 0.2.0 before the crops were merged), then 99.2 % (13); applied draws equal to matched in every scene. 2B and 2C have
+  no level picture and stay out. Cause of the 0F figure not known.
   Water filmed with the same kit (18: 250 pictures, 19: 150, original and HD on the same guest frames): from one picture to the next the
   water changes as much with HD as without (at most 8 % more in one picture), no seam or jump seen; the dark area on the water of 19 is in
   the original too.
@@ -146,8 +149,23 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   b7e63852 (0.2.0: a94a0179, 0.3.0: aa11f0cf), 37534 symbols and 116 generated files the same; one function differs by 16 bytes, `prepare` of
   `crash3_hd_textures.cpp`, which holds the folder's path (`CRASH3_SOURCE_DIR`). Card save and old save state load, settings stay. The one
   "autocompile failed" line is the fragment at 0x801D7C60, in the logs of 0.2.0 and 0.3.0 too. Not tried: a moved folder, an update from 0.1.0.
-- **HD textures after a save state is loaded** (2026-12-28, Mac mini M6, by script): level 18 entered after loading the card save draws
-  100.0 % of its textured shapes with HD, 95.4 % after a state load; 0.3.0 and 0.3.1 give the same figures. Cause not looked for.
+- **HD textures after a save state is loaded**: in 0.3.0 and 0.3.1, level 18 draws 100.0 % of its textured shapes with HD when entered
+  after loading the card save, 95 to 96 % after a state load. Cause: the `.hdres` file kept beside a state only held the uploads of packs
+  in the Beetle layout; this pack has one picture a texture (`texupload-` names), so its tracking was empty after a load and everything
+  already in video memory stayed original until the game uploaded it again. Repaired in the engine (the state now keeps those uploads too;
+  engine commit 973e032f). Measured on 2026-12-28 (macOS kit, Mac mini M4, by script): 100.0 % after loading a state of 0.4.0, in the same
+  run and in a new one; a state made with 0.3.1 stays at 95.7 %, as in 0.3.1.
+- **Main thread with HD Textures, 0.3.1 and 0.4.0** (2026-12-28, Mac mini M4, 3000 pictures each, `ps -M`): warp room 38.2 % then 39.8 % of a
+  core, level 18 40.9 % then 40.5 %; 49.7 pictures a second in both. The engine's faster HD drawing, measured on Tekken 3, changes nothing
+  here.
+- **Update test of 0.4.0** (2026-12-28, macOS kit built on our own Mac, over the public 0.3.1 kit with its save, Mac
+  mini M4): Generate & rebuild 75 s, Play from the launcher, memory card unchanged, settings unchanged, own texture pack kept, HD pack of
+  10975 pictures, a state of 0.3.1 loads.
+- **Sound and 30 minutes of 0.4.0** (2026-12-28, same kit and Mac mini M4, real sound device, game volume 0): 5 minutes with nothing
+  compiled beforehand (122 files compiled during the run): 49.74 to 49.75 pictures a second, no gap. 30 minutes beside other games: no
+  stop, 49.21 to 49.76 (49.21 in a minute of level 04 with 15 late pictures; 0.3.1's run had such a minute in level 04 too), 1.06 to 1.28 GB, four
+  gaps at 09:49:21, 09:49:36 (two) and 09:52:36. `stalls.py`: the last one is the machine (two games late in the same second); the two
+  others have no cause in the system log. 0.3.1's run beside other games had five.
 - **Sound of 0.3.1** (2026-12-28, Mac mini M4, empty compile cache): two runs of 5 minutes alone (levels 03 and 0D, then 04), no gap. A
   30-minute run beside other games (load up to 20) had five: 02:35:03 and 02:35:08 with several games late in the same second
   (`stalls.py`: the machine), 02:14:51, 02:15:05 and 02:35:36 with no cause in the system log. No new code file was checked by macOS on the

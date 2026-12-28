@@ -86,7 +86,7 @@
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub. The game saved after Toad Village on the project's build loaded in that kit: 1 %, 1 crystal |
-| **macOS** | With the 0.3.0 kit built by GitHub on a Mac mini (M4), by script: **Generate & rebuild** (under 3 minutes, build tools already installed), **Confirm BIOS and Disc**, **HD Textures** on in **Mods**, **Play** right after, in the same launcher. With the 0.3.1 kit unzipped over a 0.2.0 and over a 0.3.0 folder installed after that kit was made: the saved game and a save state load, and the program and its compiler come out as in a new folder. Choosing the disc in the file dialog was not tried |
+| **macOS** | With the 0.3.0 kit built by GitHub on a Mac mini (M4), by script: **Generate & rebuild** (under 3 minutes, build tools already installed), **Confirm BIOS and Disc**, **HD Textures** on in **Mods**, **Play** right after, in the same launcher. With the 0.3.1 kit unzipped over a 0.2.0 and over a 0.3.0 folder installed after that kit was made: the saved game and a save state load, and the program and its compiler come out as in a new folder. With 0.4.0 unzipped over a 0.3.1 folder: the saved game, the settings, an own texture pack and a save state of 0.3.1 load. Choosing the disc in the file dialog was not tried |
 | **Windows** | The kit's setup program starts on a clean GitHub runner; the game was not built or played |
 | **Linux** | Kit built, not tried |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS comes with the kit |
@@ -125,12 +125,13 @@ The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRG
 only.
 
 **How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room, 38
-levels and boss arenas: 99.8 % of what is drawn with a texture uses the new one, each scene 99 to 100 %. Level 18, whose water stayed in the original pictures in
-0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then levels entered from the warp room): no stop, 49.5 to 49.8
-steps a second, 1.05 to 1.3 GB of memory.
-With 0.3.1 and nothing compiled beforehand, two 5-minute runs with nothing else running: no gap in the sound; 30 minutes with other
-games running on the same Mac: no stop, five short gaps. After loading a save state, a few textures
-stay in the original picture (level 18: 95 % in HD instead of 100 %).
+levels and boss arenas, with 0.4.0: 99.7 % of what is drawn with a texture uses the new one, each scene 99 to 100 % but one level (0F) at
+97 %. Level 18, whose water stayed in the original pictures in
+0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then levels entered from the warp room), with 0.4.0: no stop, 49.2 to 49.8
+steps a second, 1.06 to 1.3 GB of memory.
+With 0.4.0 and nothing compiled beforehand, 5 minutes with nothing else running: no gap in the sound; 30 minutes with other games
+running on the same Mac: no stop, four short gaps. After loading a save state the picture stays in HD; a state made with 0.3.1 or older
+still shows a few textures in the original picture (level 18: 96 % in HD instead of 100 %).
 
 **Widescreen 16:9.** More of the scene on both sides. The counters on screen stay where a 4:3 screen has them. Not checked in every
 level.
@@ -199,8 +200,8 @@ Your saves are the memory card files in the folder you unzipped: in **`saves`**,
 settings in the setup window. Keep a copy of them before you change version.
 
 **A new version:** unzip it into your folder and start the game. The setup window says which version the folder holds; **Generate &
-rebuild** builds everything again, and your saves, settings and mods stay. Tried by script from 0.2.0 and from 0.3.0 to 0.3.1 on a Mac mini; from 0.1.0
-not tried: use a new folder and copy your memory cards.
+rebuild** builds everything again, and your saves, settings and mods stay. Tried by script from 0.3.1 to 0.4.0, and from 0.2.0 and 0.3.0 to 0.3.1, on a Mac mini;
+from 0.1.0 not tried: use a new folder and copy your memory cards.
 
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once

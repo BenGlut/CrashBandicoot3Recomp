@@ -1,57 +1,219 @@
 {
- "version": "0.3.1", "where": "the 0.3.0 kit built by GitHub and the pack it made, Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it; 0.3.1 has the same pack tool and the same pictures",
+ "version": "0.4.0",
+ "where": "the 0.4.0 Mac kit built on a Mac and unzipped over the public 0.3.1 kit, with the pack 0.3.1 made (the pack tool is the same), Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it; level 0F counted 97.4 % here against 99.9 % with the 0.3.0 kit, cause not known",
  "scenes": {
-  "start and intro": [477267, 479151],
-  "warp room": [191513, 192309],
-  "menus en": [116424, 116424],
-  "menus es": [172404, 172404],
-  "menus fr": [231714, 231714],
-  "menus de": [285804, 285804],
-  "menus it": [342594, 342594],
-  "level 03": [314674, 316936],
-  "level 04": [587390, 590590],
-  "level 05": [692487, 692495],
-  "level 06": [435310, 438330],
-  "level 07": [459572, 461676],
-  "level 0A": [455449, 455453],
-  "level 0B": [791113, 791121],
-  "level 0C": [342244, 342248],
-  "level 0D": [622063, 622067],
-  "level 0E": [519181, 521605],
-  "level 0F": [784175, 784805],
-  "level 10": [365791, 365799],
-  "level 11": [338418, 338422],
-  "level 12": [350409, 350417],
-  "level 13": [631189, 636282],
-  "level 14": [552775, 554987],
-  "level 15": [552121, 554377],
-  "level 16": [435355, 435363],
-  "level 17": [519255, 519259],
-  "level 18": [775680, 775688],
-  "level 19": [634116, 634120],
-  "level 1A": [258814, 258818],
-  "level 1B": [859634, 859716],
-  "level 1C": [489850, 489858],
-  "level 1D": [709312, 711761],
-  "level 1E": [412569, 412573],
-  "level 1F": [581100, 581104],
-  "level 20": [489272, 491552],
-  "level 21": [799756, 799760],
-  "level 22": [740803, 740811],
-  "level 23": [510227, 510231],
-  "level 24": [398421, 398425],
-  "level 25": [231488, 231496],
-  "level 26": [399421, 401817],
-  "level 27": [496378, 496378],
-  "level 28": [566437, 567597],
-  "level 29": [572487, 572495],
-  "level 2A": [1036190, 1036198]
+  "start and intro": [
+   475503,
+   477387
+  ],
+  "warp room": [
+   188618,
+   189402
+  ],
+  "menus en": [
+   115542,
+   115542
+  ],
+  "menus es": [
+   172404,
+   172404
+  ],
+  "menus fr": [
+   231714,
+   231714
+  ],
+  "menus de": [
+   285804,
+   285804
+  ],
+  "menus it": [
+   343494,
+   343494
+  ],
+  "level 03": [
+   314366,
+   316628
+  ],
+  "level 04": [
+   588834,
+   592038
+  ],
+  "level 05": [
+   681957,
+   687123
+  ],
+  "level 06": [
+   437208,
+   440244
+  ],
+  "level 07": [
+   458547,
+   460659
+  ],
+  "level 0A": [
+   456284,
+   456292
+  ],
+  "level 0B": [
+   789189,
+   789197
+  ],
+  "level 0C": [
+   342373,
+   342377
+  ],
+  "level 0D": [
+   622319,
+   622457
+  ],
+  "level 0E": [
+   521390,
+   521394
+  ],
+  "level 0F": [
+   761959,
+   782037
+  ],
+  "level 10": [
+   365768,
+   365776
+  ],
+  "level 11": [
+   338418,
+   338422
+  ],
+  "level 12": [
+   348899,
+   348903
+  ],
+  "level 13": [
+   622634,
+   627702
+  ],
+  "level 14": [
+   555243,
+   557459
+  ],
+  "level 15": [
+   555963,
+   558223
+  ],
+  "level 16": [
+   435413,
+   435421
+  ],
+  "level 17": [
+   522518,
+   522522
+  ],
+  "level 18": [
+   779731,
+   779739
+  ],
+  "level 19": [
+   637553,
+   637561
+  ],
+  "level 1A": [
+   258814,
+   258818
+  ],
+  "level 1B": [
+   860942,
+   861020
+  ],
+  "level 1C": [
+   489016,
+   489024
+  ],
+  "level 1D": [
+   709303,
+   711748
+  ],
+  "level 1E": [
+   412961,
+   412965
+  ],
+  "level 1F": [
+   582272,
+   582276
+  ],
+  "level 20": [
+   493166,
+   495458
+  ],
+  "level 21": [
+   802918,
+   802922
+  ],
+  "level 22": [
+   741043,
+   741051
+  ],
+  "level 23": [
+   514644,
+   514648
+  ],
+  "level 24": [
+   399769,
+   399773
+  ],
+  "level 25": [
+   231035,
+   231039
+  ],
+  "level 26": [
+   398128,
+   400516
+  ],
+  "level 27": [
+   495683,
+   495687
+  ],
+  "level 28": [
+   566123,
+   567275
+  ],
+  "level 29": [
+   571476,
+   571484
+  ],
+  "level 2A": [
+   1033559,
+   1033563
+  ]
  },
  "counter": "applied_draws",
- "compared": {"menus en": [116424, 116424], "level 0B": [791113, 791113], "level 04": [587390, 587390], "level 18": [775680, 775680]},
- "files": {"looked_at": 99, "with_pictures": 47, "read_by_the_tool": 46},
+ "compared": {
+  "menus en": [
+   115542,
+   115542
+  ],
+  "level 0B": [
+   789189,
+   789189
+  ],
+  "level 04": [
+   588834,
+   588834
+  ],
+  "level 18": [
+   779731,
+   779731
+  ]
+ },
+ "files": {
+  "looked_at": 99,
+  "with_pictures": 47,
+  "read_by_the_tool": 46
+ },
  "left_out": [
   "a demo of another game on the disc (its own picture format; not run in this port) keeps its original pictures"
  ],
- "passes": {"both": 10975, "first_only": 0, "original": 0, "why": "from the pack's own report on a Mac mini (M6): every picture it makes had both passes; the pictures of the demo of another game are not read and not counted"}
+ "passes": {
+  "both": 10975,
+  "first_only": 0,
+  "original": 0,
+  "why": "from the pack's own report on a Mac mini (M6): every picture it makes had both passes; the pictures of the demo of another game are not read and not counted"
+ }
 }

@@ -96,7 +96,7 @@ state = "Toad Village finished by a script with save states and retries, not in 
 
 [[status]]
 area = "HD textures"
-state = "99.8 % of the textured shapes use the new textures over menus, warp room, 38 levels and boss arenas (level 18 included since 0.3.0), counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
+state = "99.7 % of the textured shapes use the new textures over menus, warp room, 38 levels and boss arenas (one level at 97 %), counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
 
 [[status]]
 area = "Speed"
@@ -120,4 +120,4 @@ text = "The setup needs Python 3.11 or newer installed; the 3.9 that comes with 
 text = "Thin black gaps can show in the ground far away (seen in Toad Village): the game itself leaves a triangle out at that distance. Not compared with a console."
 
 [[known_issues]]
-text = "With HD textures on, after a save state is loaded a few textures stay in the original picture (level 18: 95 % instead of 100 %, measured by script)."
+text = "With HD textures on, a save state made with version 0.3.1 or older still shows a few textures in the original picture after it is loaded (level 18: 96 % instead of 100 %, measured by script)."
