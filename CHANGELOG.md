@@ -30,6 +30,9 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
   Textures** and **Fill ground gaps** on: 49.6 to 50.3 steps a second (hidden window), no sound gap (on a dummy sound device), 0.9 to
   1.0 GB of memory, 99.6 % of the textured draws in HD (99.1 to 100 % a level). Crash lost all lives and was put back a few times; in
   0C he got little way. Not measured: Windows and Linux, a real sound device.
+- The public 0.4.0 kit installed, then the 0.5.0 Mac kit (built on our own Mac) unzipped over it: the saved game, the settings, an own
+  texture pack and a save state of 0.4.0 load, and the console's dithering comes out off. Then 5 minutes of play in five levels: 49.3 to
+  49.8 steps a second, no sound gap (dummy output).
 - Corrected: a level asked by its number shows its start, and Crash takes no order there. The HD counts over the levels and the part of
   the 30-minute runs spent in levels, from 0.2.0 to 0.4.0, were made that way: they are of level starts, not of play.
 

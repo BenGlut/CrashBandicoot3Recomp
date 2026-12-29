@@ -203,7 +203,7 @@ Your saves are the memory card files in the folder you unzipped: in **`saves`**,
 settings in the setup window. Keep a copy of them before you change version.
 
 **A new version:** unzip it into your folder and start the game. The setup window says which version the folder holds; **Generate &
-rebuild** builds everything again, and your saves, settings and mods stay. Tried by script from 0.3.1 to 0.4.0, and from 0.2.0 and 0.3.0 to 0.3.1, on a Mac mini;
+rebuild** builds everything again, and your saves, settings and mods stay. Tried by script from 0.4.0 to 0.5.0, from 0.3.1 to 0.4.0, and from 0.2.0 and 0.3.0 to 0.3.1, on a Mac mini;
 from 0.1.0 not tried: use a new folder and copy your memory cards.
 
 > [!TIP]
