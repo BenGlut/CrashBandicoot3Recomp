@@ -63,6 +63,10 @@ id = "widescreen"
 text = "A 16:9 picture with more of the scene on both sides (off by default)"
 
 [[adds]]
+id = "nodither"
+text = "A smooth picture: the dithering of the console is off by default (from 0.5.0)"
+
+[[adds]]
 id = "ground"
 text = "Fills the thin black gaps the game leaves in the far ground (off by default)"
 

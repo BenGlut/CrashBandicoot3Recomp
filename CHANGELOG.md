@@ -9,6 +9,11 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - **Fill ground gaps**, under **Mods**, off by default: closes the thin black strips that show in the ground far away. The game's own
   data draws half of some ground pieces there; the mod draws them whole. A few thin strips can remain.
 
+### Changed
+
+- The console's **dithering is off by default**. Drawn at 4x it showed as a checkerboard, most on water and dark walls. The launcher and
+  the in-game settings can turn it back on; a choice you already made is kept.
+
 ### Fixed
 
 - With **HD Textures**, a few textures could stay in the original pictures, depending on what had been played before (counted in level

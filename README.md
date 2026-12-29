@@ -94,7 +94,8 @@
 | **Not tested** | Finishing the other levels and the bosses, credits, the Spyro demo code, controllers |
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs at 25 pictures a
-second as on the console, drawn at 4 times its resolution by default. [HD textures and 16:9](#hd-textures-and-169) are switches, off
+second as on the console, drawn at 4 times its resolution by default. After 0.4.0 (not released yet), the console's dithering, a fine grain that shows as a
+checkerboard at that size, is off by default; it can be turned back on. [HD textures and 16:9](#hd-textures-and-169) are switches, off
 until you turn them on. Thin black gaps can show in the ground far
 away: the game's own data leaves triangles out there. **Fill ground gaps**, under **Mods** (off by default too), draws them: compared by
 script at the start of eight levels on a Mac mini, it closed the strips seen in three of them, and a few thin ones remain far down one

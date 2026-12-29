@@ -82,6 +82,13 @@ entirely. Measured on a Mac mini by script, levels 0B to 12, seven pictures each
   alone).
 - Not measured: speed, a long run, other places than the start of these levels, another system.
 
+## Dithering at 4x (2026-12-29, Mac mini)
+
+The same save states drawn with `PSX_DITHERING` 0, 1 and 2, HD Textures, 1440x1080: warp room, start of 0E, Toad Village, pause screen.
+"on" (the engine's default) shows the console's 4x4 pattern as a checkerboard, most on water and dark walls. "off" shows no colour
+bands in these four, also with the brightness raised. "fine" is close to "off", with a light grain. The pause screen's copy of the
+picture looks the same in the three. `game.toml` sets "off"; looked at on still pictures, not in play.
+
 ## Textures (study for HD, 2026-12-26)
 
 - **Where:** texture chunks (type 1) of the level archives: 65,536 bytes of raw video memory each, palettes included. 374 chunks in 46

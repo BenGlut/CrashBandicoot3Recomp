@@ -53,6 +53,9 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dithering is drawn on its own 240-line grid: at 4x every dot of it is four pixels wide and shows as a checkerboard,
+# most on water and dark walls. Off: no colour bands seen. The player can turn it back on in the launcher or in the game.
+dithering = "off"
 
 # Used only when the 16:9 mod is on (mods/preloaded). The engine's default wide method leaves holes at the sides (the game's own screen
 # tests throw away what lies outside 4:3); compressing the 3D coordinates before the game sees them fills them.
