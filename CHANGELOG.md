@@ -55,6 +55,9 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - Main thread 38 to 41 % of a core, as with 0.3.1.
 - 5 minutes with nothing compiled beforehand: no gap in the sound, 49.7 steps a second. 30 minutes beside other games: no stop, 49.2 to
   49.8 steps a second, four very short gaps.
+- Corrected on 2026-12-29: a level asked by its number shows its start, and Crash takes no order there. The HD counts over the
+  levels and the part of the 30-minute runs spent in levels, from 0.2.0 to 0.4.0, were made that way: they are of level starts, not of
+  play.
 
 ## 0.3.1 - 2026-12-28
 

@@ -87,14 +87,14 @@
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub. The game saved after Toad Village on the project's build loaded in that kit: 1 %, 1 crystal |
 | **macOS** | With the 0.3.0 kit built by GitHub on a Mac mini (M4), by script: **Generate & rebuild** (under 3 minutes, build tools already installed), **Confirm BIOS and Disc**, **HD Textures** on in **Mods**, **Play** right after, in the same launcher. With the 0.3.1 kit unzipped over a 0.2.0 and over a 0.3.0 folder installed after that kit was made: the saved game and a save state load, and the program and its compiler come out as in a new folder. With 0.4.0 unzipped over a 0.3.1 folder: the saved game, the settings, an own texture pack and a save state of 0.3.1 load. Choosing the disc in the file dialog was not tried |
-| **Windows** | The kit's setup program starts on a clean GitHub runner; the game was not built or played |
+| **Windows** | 0.4.0 built on a Windows 11 PC (Core i5-6500, Intel HD Graphics 530), driven by a script (15 minutes): title, new game, intro, and Crash walking in the warp room. No level, memory card, HD textures or sound tested there |
 | **Linux** | Kit built, not tried |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS comes with the kit |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> **Languages** | The title menu has a language choice. English is what was played through; French, German, Spanish and Italian were run by a script up to the warp room |
 | **Not tested** | Finishing the other levels and the bosses, credits, the Spyro demo code, controllers |
 
 This is an **early version**. Scripts played it; no person has played it yet. No higher frame rate: the game runs at 25 pictures a
-second as on the console, drawn at 4 times its resolution by default. After 0.4.0 (not released yet), the console's dithering, a fine grain that shows as a
+second as on the console, drawn at 4 times its resolution by default. Since 0.5.0 the console's dithering, a fine grain that shows as a
 checkerboard at that size, is off by default; it can be turned back on. [HD textures and 16:9](#hd-textures-and-169) are switches, off
 until you turn them on. Thin black gaps can show in the ground far
 away: the game's own data leaves triangles out there. **Fill ground gaps**, under **Mods** (off by default too), draws them: compared by
@@ -128,7 +128,7 @@ only.
 
 **How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room and the
 start of 38 levels and boss arenas, with 0.4.0: 99.7 % of what is drawn with a texture uses the new one, each scene 99 to 100 % but one level (0F), which
-counts 97 % in some runs (repaired after 0.4.0, not released yet: 100 % at its start in 5 runs of 5).
+counts 97 % in some runs (repaired in 0.5.0: 100 % at its start in 5 runs of 5).
 With that repair, about 18 minutes of play in five levels entered through their portals counted 99.1 to 100 % a level. Level 18, whose water stayed in the original pictures in
 0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then the start of levels asked by their number, where the script's moves do nothing), with 0.4.0: no stop, 49.2 to 49.8
 steps a second, 1.06 to 1.3 GB of memory.
