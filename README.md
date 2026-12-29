@@ -82,7 +82,7 @@
 | Area | State |
 |---|---|
 | **Start** | Title menu, New Game, intro and warp room, reached on macOS by script |
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished. 38 levels and boss arenas were loaded and drawn by script for the HD count, not finished |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | Toad Village was finished by a script, **with save states and retries** (109 seconds of play, 56 falls retried), and its crystal was saved on the memory card. It was not finished in one go. Orient Express is entered and ridden, not finished. For the HD count, 38 levels and boss arenas were asked by their number and counted at their start, not played |
 | <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | 31 minutes in Orient Express at 49.7 steps a second (the European disc runs at 50); not compared with a console |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | One gap in the sound buffer in those 31 minutes (no real sound device in that run); 2 minutes on a real sound device with the kit: none. Not listened to by a person |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub. The game saved after Toad Village on the project's build loaded in that kit: 1 %, 1 crystal |
@@ -125,10 +125,10 @@ or included. Turn the switch on, wait for the progress bar, then press **Play**.
 The first pass cleans up and rounds the outlines, the second is an AI (Real-ESRGAN, about 50 MB downloaded once). Measured on macOS
 only.
 
-**How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room, 38
-levels and boss arenas, with 0.4.0: 99.7 % of what is drawn with a texture uses the new one, each scene 99 to 100 % but one level (0F), which
+**How much shows in HD.** Counted by script on a Mac mini (M4) at 4x, over the menus (five languages), the intro, the warp room and the
+start of 38 levels and boss arenas, with 0.4.0: 99.7 % of what is drawn with a texture uses the new one, each scene 99 to 100 % but one level (0F), which
 counts 97 % in some runs. Level 18, whose water stayed in the original pictures in
-0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then levels entered from the warp room), with 0.4.0: no stop, 49.2 to 49.8
+0.2.0, is now in HD like the rest. Thirty minutes in a row (a boss arena, then the start of levels asked by their number, where the script's moves do nothing), with 0.4.0: no stop, 49.2 to 49.8
 steps a second, 1.06 to 1.3 GB of memory.
 With 0.4.0 and nothing compiled beforehand, 5 minutes with nothing else running: no gap in the sound; 30 minutes with other games
 running on the same Mac: no stop, four short gaps. After loading a save state the picture stays in HD; a state made with 0.3.1 or older

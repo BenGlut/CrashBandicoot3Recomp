@@ -13,6 +13,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 
 - The start of levels 0B to 12, the same moments with the mod off and on: strips closed in 0B, 0F and 11, nothing seen to change in the
   five others. Not measured: speed with the mod on, a long run, Windows and Linux.
+- Corrected: a level asked by its number shows its start, and Crash takes no order there. The HD counts over the levels and the part of
+  the 30-minute runs spent in levels, from 0.2.0 to 0.4.0, were made that way: they are of level starts, not of play.
 
 ## 0.4.0 - 2026-12-28
 
