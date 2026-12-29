@@ -1,6 +1,6 @@
 {
- "version": "0.4.0",
- "where": "the 0.4.0 Mac kit built on a Mac and unzipped over the public 0.3.1 kit, with the pack 0.3.1 made (the pack tool is the same), Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it; level 0F is 97.4 % here; it counts 97.4 or 99.9 % from one run to the next, with 0.3.1 as with 0.4.0",
+ "version": "0.5.0",
+ "where": "counted with 0.4.0 and carried over (same HD pack tool and pictures; the engine of 0.5.0 only stops leaving out textures at the right edge of video memory), Mac mini (M4), OpenGL, 4x; 2B and 2C draw almost nothing and are not in it. Counted with 0.5.0 (2026-12-29, same Mac mini): level 0F (its start after those of 0B to 0E) and the scenes named play, 4 minutes of random play each in a level entered through its portal, Fill ground gaps on",
  "scenes": {
   "start and intro": [
    475503,
@@ -71,8 +71,8 @@
    521394
   ],
   "level 0F": [
-   761959,
-   782037
+   782772,
+   782776
   ],
   "level 10": [
    365768,
@@ -181,6 +181,26 @@
   "level 2A": [
    1033559,
    1033563
+  ],
+  "play 0B": [
+   6266162,
+   6287894
+  ],
+  "play 0E": [
+   8046286,
+   8046286
+  ],
+  "play 0A": [
+   6168259,
+   6221940
+  ],
+  "play 0C": [
+   2374584,
+   2380528
+  ],
+  "play 0F": [
+   6392954,
+   6425185
   ]
  },
  "counter": "applied_draws",
