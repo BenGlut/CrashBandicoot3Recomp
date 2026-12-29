@@ -62,14 +62,6 @@ text = "HD textures 4 times larger, made on your computer from your own disc (of
 id = "widescreen"
 text = "A 16:9 picture with more of the scene on both sides (off by default)"
 
-[[adds]]
-id = "nodither"
-text = "A smooth picture: the dithering of the console is off by default (from 0.5.0)"
-
-[[adds]]
-id = "ground"
-text = "Fills the thin black gaps the game leaves in the far ground (off by default)"
-
 [[controls]]
 pad = "D-pad"
 action = "Move; choose in the menus"
@@ -105,6 +97,10 @@ state = "Toad Village finished by a script with save states and retries, not in 
 [[status]]
 area = "HD textures"
 state = "99.7 % of the textured shapes use the new textures over menus, warp room and the start of 38 levels and boss arenas (one level 97 % in some runs, 100 % at its start in 5 runs of 5 with the repair of 0.5.0; 99.1 to 100 % in play in five levels), counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
+
+[[status]]
+area = "Picture, from 0.5.0"
+state = "The console's dithering is off by default; Fill ground gaps (a mod, off by default) closes most of the thin black gaps seen far away; compared by script on a Mac mini (M4), not looked at by a person in play"
 
 [[status]]
 area = "Speed"
