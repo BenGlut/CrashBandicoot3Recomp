@@ -258,3 +258,7 @@ default) and pass the clicks in `LNG_SCRIPT`: the same script runs again in the 
 reaches new ground, retried after a fall. It left the level after 5443 pictures of input, with 56 falls retried, in 13 minutes of search.
 The warp room then showed the crystal of Toad Village, and the save screen 1 % and 1 crystal; saved on the card. The same inputs replayed in
 one run from the start of the level do not finish it (Crash falls near picture 2800): a long run is not repeated exactly.
+
+**No second level yet** (2026-12-29, Mac mini, `tools/run/pilot.py`). Under Pressure (0E): 3 runs, stopped at a hexagonal hatch. Orient
+Express (0A): three runs of 45 minutes, stopped in front of a dragon that breathes fire across the path; braking there did not pass it.
+Both would take the script reading where the hazards are, not only where the camera is.
