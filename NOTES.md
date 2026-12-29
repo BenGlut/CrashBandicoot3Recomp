@@ -82,6 +82,14 @@ entirely. Measured on a Mac mini by script, levels 0B to 12, seven pictures each
   alone).
 - Not measured: speed, a long run, other places than the start of these levels, another system.
 
+## Play through the portals, 0.5.0 (2026-12-29, Mac mini M4)
+
+`tools/run/portals.py 4 0B 0E 0A 0C 0F`: each level entered through a pad, 4 minutes of random moves, HD Textures (both passes, made by
+`crash3_hdpack.py`: without the launcher a fresh build has no pack and the HD counters stay at 0) and Fill ground gaps on, 4x. Minute
+averages: 49.6 to 50.3 steps a second, 95th percentile frame 44 ms at most, footprint 937 to 998 MB, no sound gap (dummy device).
+Textured draws in HD: 0B 99.65, 0E 100.00, 0A 99.14, 0C 99.75, 0F 99.50 %. The mod drew 1.8 million missing halves. Four overlay units
+fail to compile (region 0x801D7000) and run interpreted, as in 0.4.0.
+
 ## Dithering at 4x (2026-12-29, Mac mini)
 
 The same save states drawn with `PSX_DITHERING` 0, 1 and 2, HD Textures, 1440x1080: warp room, start of 0E, Toad Village, pause screen.
