@@ -139,6 +139,11 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
   no level picture and stay out. The 0F figure varies from one run to the next, in 0.3.1 as in 0.4.0: levels 0B to 0F counted again on one
   Mac mini (M4) with one pack gave 0F 97.4 % with 0.3.1, 97.4 % then 99.9 % with 0.4.0 (the other five 100 % every time). Which draws miss
   in the low runs was not looked for.
+  **Found (2026-12-29):** every miss of a low run is an 8-bit draw on the texture page at x 960, about 20,000 of them (a high run has
+  about 600). The engine left a draw native when its 256-texel page crossed x 1024, although its texels did not; where the game puts
+  these textures depends on what was loaded before. Engine repair (framework_pins.txt, `query_rect` in `hashed_texture_pack.cpp`, with a
+  test). Measured the same way (start of 0F after 0B to 0E, Mac mini M4): 100.00 % in 5 runs of 5, one kind of draw left (a
+  semi-transparent one, 4 of about 783,000). The other levels were not counted again with it.
   Water filmed with the same kit (18: 250 pictures, 19: 150, original and HD on the same guest frames): from one picture to the next the
   water changes as much with HD as without (at most 8 % more in one picture), no seam or jump seen; the dark area on the water of 19 is in
   the original too.

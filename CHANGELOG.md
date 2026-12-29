@@ -9,10 +9,18 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - **Fill ground gaps**, under **Mods**, off by default: closes the thin black strips that show in the ground far away. The game's own
   data draws half of some ground pieces there; the mod draws them whole. A few thin strips can remain.
 
+### Fixed
+
+- With **HD Textures**, a few textures could stay in the original pictures, depending on what had been played before (counted in level
+  0F: 2.6 % of what is drawn with a texture, in one run out of two). The engine skipped the textures the game puts at the right edge of
+  video memory.
+
 ### Measured (by script, not by a person; Mac mini)
 
 - The start of levels 0B to 12, the same moments with the mod off and on: strips closed in 0B, 0F and 11, nothing seen to change in the
   five others. Not measured: speed with the mod on, a long run, Windows and Linux.
+- Start of level 0F after those of 0B to 0E, HD Textures: 100.00 % of the textured draws in HD in 5 runs of 5 (4 draws without a picture
+  in about 783,000). The same runs before the repair: 97.43 % in half of them, 99.92 to 100 % in the others.
 - Corrected: a level asked by its number shows its start, and Crash takes no order there. The HD counts over the levels and the part of
   the 30-minute runs spent in levels, from 0.2.0 to 0.4.0, were made that way: they are of level starts, not of play.
 

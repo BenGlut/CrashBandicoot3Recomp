@@ -1,4 +1,4 @@
-psxrecomp=c770325d (c770325de029c10b286a87973a5d0ce1e64a6220) BenGlut/psxrecomp crash3-0.4.0 = kit-common-next 63ee6e9c + 2 commits: the uploads of an HD pack with one picture a texture are kept beside a save state; another pressing accepted by its boot program keeps the ahead-of-time code (ed308049).
+psxrecomp=4ff1908e (4ff1908e65db27af8c0b7e42c17d48855a2ec194) BenGlut/psxrecomp crash3-0.5.0 = crash3-0.4.0 c770325d + 1 commit: an HD replacement is drawn on a texture page that reaches past the right edge of VRAM, when the draw itself does not.
 recomp-ui=c40e9d5 (c40e9d59d172b690ccc05fec3c3f59acc91ba279) BenGlut/recomp-ui micro-machines-v3-kit = upstream 298a4c5 + 1 commit
 recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
 retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)

@@ -100,7 +100,7 @@ state = "Toad Village finished by a script with save states and retries, not in 
 
 [[status]]
 area = "HD textures"
-state = "99.7 % of the textured shapes use the new textures over menus, warp room and the start of 38 levels and boss arenas (one level 97 % in some runs), counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
+state = "99.7 % of the textured shapes use the new textures over menus, warp room and the start of 38 levels and boss arenas (one level 97 % in some runs, 100 % at its start in 5 runs of 5 with the repair of 0.5.0), counted by script on a Mac mini (M4) at 4x; 30 minutes without a stop; not looked at by a person"
 
 [[status]]
 area = "Speed"
