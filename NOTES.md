@@ -40,6 +40,7 @@ python3 -I tools/study/psxstudy.py calls work/disc/DRAGON/SPYRO.EXE
 | Address | What |
 |---|---|
 | 0x80060C1C | number of the loaded level, the number of its file: 0x3C title, 0x28 intro, 0x02 warp room and Load/Save screen, 0x0A Orient Express |
+| 0x80060C20 | number of the level asked for. Written from the warp room it loads any level, at its start, and Crash takes no order there (seen 2026-12-29: 0E, and the seven levels of the gap comparison that do not advance alone). A warp pad asks for 0x3A, the warp, then for the level: writing another number in place of that second one starts it as through its own pad (`tools/run/search.py`, PAD=1) |
 | 0x800AD42C | times 256: dropped with a death on Orient Express, so it looked like the lives; writing 99 there in Toad Village did not change the number on screen (3 after a fall): do not rely on it |
 | 0x80065E0C | in Orient Express, the position along the ride: goes down as it advances, stops at a fall or a hit |
 
@@ -126,6 +127,7 @@ see-through bit: the tool stores them as mode 1, or the water would turn solid.
 - **Long run** (`tools/run/soak.py`), Mac mini (M4), 4x, 30 minutes: 8 in arena 04, then ten levels entered from the warp room. 49.73 to
   49.76 steps a second, two sound underruns, footprint 1.61 to 1.84 GB, 95th percentile frame 44 to 51 ms (25 pictures a second). The
   same arena with the default 0: 69 to 77 % of the draws in HD instead of 99 %, footprint about 20 to 40 MB less, same speed and frame times.
+- What the long runs and the coverage counts did inside the levels: their start only, the level being asked by its number (see Memory).
 - **A level forced right after another can halt the game** (17 then 0E: unknown dispatch), with and without the split limit. Only a
   script gets there; a player passes through the warp room. With the 0.3.0 kit (2026-12-27): written directly, 0E after 17 halted once at
   minute 27 of a long run and once on the first try of a second one; through the warp room it held 4 times out of 4 (40 s of moves in 17,
