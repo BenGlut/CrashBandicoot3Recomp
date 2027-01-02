@@ -88,7 +88,7 @@
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | Saved, quit, loaded the saved game, also with the macOS kit from GitHub. The game saved after Toad Village on the project's build loaded in that kit: 1 %, 1 crystal |
 | **macOS** | With the 0.3.0 kit built by GitHub on a Mac mini (M4), by script: **Generate & rebuild** (under 3 minutes, build tools already installed), **Confirm BIOS and Disc**, **HD Textures** on in **Mods**, **Play** right after, in the same launcher. With the 0.3.1 kit unzipped over a 0.2.0 and over a 0.3.0 folder installed after that kit was made: the saved game and a save state load, and the program and its compiler come out as in a new folder. With 0.4.0 unzipped over a 0.3.1 folder: the saved game, the settings, an own texture pack and a save state of 0.3.1 load. Choosing the disc in the file dialog was not tried |
 | **Windows** | 0.4.0 built on a Windows 11 PC (Core i5-6500, Intel HD Graphics 530), driven by a script (15 minutes): title, new game, intro, and Crash walking in the warp room. No level, memory card, HD textures or sound tested there |
-| **Linux** | Kit built, not tried |
+| **Linux** | Public 0.5.0 kit built and started by script on Ubuntu 24.04.5 x86_64; the intro and a medieval level demo were visually checked. No level completion, speed, sound, HD textures, saves or settings tested. [Validation details](docs/linux-validation.md) |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS comes with the kit |
 | <img src="docs/readme/i-region.svg" width="24" height="24" alt=""> **Languages** | The title menu has a language choice. English is what was played through; French, German, Spanish and Italian were run by a script up to the warp room |
 | **Not tested** | Finishing the other levels and the bosses, credits, the Spyro demo code, controllers |
@@ -147,7 +147,7 @@ level.
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| **Built and played by a script** | Built and checked automatically, not yet played | Built automatically, not yet played |
+| **Built and played by a script** | Built and checked automatically, not yet played | **0.5.0 built and started by script**; [scope](docs/linux-validation.md) |
 
 All three are on the **[latest release page](https://github.com/BenGlut/CrashBandicoot3Recomp/releases/latest)**. Unzip yours into a
 folder of its own, for example `Documents/Crash3`.
